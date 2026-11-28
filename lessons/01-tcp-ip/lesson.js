@@ -119,7 +119,7 @@
       ]);
       status.textContent = `tới nơi lộn thứ tự: ${arrived.join(' ')}, thiếu packet 3`;
       await hold(1300);
-      status.textContent = 'máy nhận báo thiếu packet 3, TCP ở máy gửi gửi lại packet ấy';
+      status.textContent = 'server báo thiếu packet 3, TCP ở máy bạn gửi lại packet ấy';
       const again = makePacket(3);
       await travel(again, 'SBFHD', 0.12, (k) => (k === 'D' ? true : flash(k, 'busy')));
       again.remove();
@@ -345,7 +345,7 @@
         await wait(380);
         // Lời báo đi ngược về máy bạn: Time Exceeded từ router, hay Echo Reply từ đích
         const atDst = nodes[stop].classList.contains('dst');
-        pkt.classList.add('back'); tag.textContent = atDst ? 'đáp' : 'hết hạn'; ttlEl.textContent = atDst ? 'ok' : 'hết';
+        pkt.classList.add('back'); tag.textContent = atDst ? 'tới' : 'TTL về'; ttlEl.textContent = atDst ? 'nơi' : '0';
         pkt.style.transform = `translateX(${xOf(nodes[0])})`;
         await wait(420 + stop * 60);
         nodes[stop].classList.replace('hit', 'seen');
@@ -541,7 +541,7 @@
     }
     ask.addEventListener('click', full);
     ask2.addEventListener('click', cached);
-    if (reduced) { setCache(60); log.innerHTML = 'resolver hỏi gốc, rồi <code>com</code>, rồi <code>ns.facebook.com</code>, được <code>57.144.64.1</code> với TTL 60 và cất vào cache'; }
+    if (reduced) { setCache(60); log.innerHTML = 'resolver hỏi root, rồi <code>com</code>, rồi <code>ns.facebook.com</code>, được <code>57.144.64.1</code> với TTL 60 và cất vào cache'; }
     else onceVisible(walk, full);
   }
 
@@ -563,7 +563,7 @@
     // Ranh giới các layer và các trường, theo output -O eth,ip,tcp,http của tshark
     const LAYERS = { eth: [0, 13, 'c2'], ip: [14, 33, 'c3'], tcp: [34, 65, 'c4'], http: [66, 140, 'c7'] };
     const FIELDS = [
-      [0, 5, 'MAC nhận <code>00:15:5d:8a:9e:59</code>, card ảo phía Windows'],
+      [0, 5, 'MAC nhận <code>00:15:5d:8a:9e:59</code>, NIC ảo phía Windows'],
       [6, 11, 'MAC gửi <code>00:15:5d:bb:07:66</code>, NIC của WSL'],
       [12, 13, 'loại <code>08 00</code>: phần sau là IPv4'],
       [14, 14, '<code>45</code>: số 4 là IPv4, số 5 là độ dài header tính theo khối 4 byte, 5 khối là 20 byte'],
@@ -578,14 +578,14 @@
       [30, 33, 'IP nhận <code>68 14 17 9a</code>, tức 104.20.23.154 của example.com'],
       [34, 35, 'port gửi <code>b9 46</code>, tức 47430 của curl'],
       [36, 37, 'port nhận <code>00 50</code>, tức 80 của http'],
-      [38, 41, 'TCP sequence number đánh cho segment này (sequence number)'],
+      [38, 41, 'số thứ tự TCP đánh cho segment này (sequence number)'],
       [42, 45, 'số báo đã nhận (acknowledgment number)'],
       [46, 46, '<code>80</code>: TCP header dài 8 khối 4 byte, tức 32 byte'],
       [47, 47, 'Flag <code>18</code>: ACK báo đã nhận, kèm flag PSH bảo bên nhận đưa dữ liệu lên chương trình ngay'],
       [48, 49, 'máy gửi packet này báo nó còn nhận thêm được bao nhiêu byte'],
       [50, 51, 'mã kiểm tra lỗi của phần TCP'],
       [52, 53, 'ô dành cho dữ liệu khẩn, packet này không dùng nên để 0'],
-      [54, 65, 'tuỳ chọn TCP, ở đây là thời điểm gửi'],
+      [54, 65, 'TCP option, ở đây là thời điểm gửi'],
     ];
     const hexBox = dissect.querySelector('.dx-hex');
     const field = dissect.querySelector('.dx-field');

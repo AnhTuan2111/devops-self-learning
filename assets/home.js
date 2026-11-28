@@ -1,5 +1,5 @@
 // Hành vi của trang lộ trình: khái niệm "Cần biết" chỉ ra bài dạy nó, ô lọc bài, mục lục theo module đang đọc,
-// hàng M0-M9 dính ở màn hẹp, thanh tiến độ đọc.
+// hàng M0-M8 dính ở màn hẹp, thanh tiến độ đọc.
 // Không có JS thì trang vẫn đọc được đủ, chỉ mất mấy thứ này.
 (() => {
   const cards = [...document.querySelectorAll('.card')].map((el) => ({
@@ -13,7 +13,7 @@
 
   // Khái niệm mà tên không xuất hiện nguyên chữ trong tên hay mô tả bài dạy nó thì chỉ tay ở đây.
   const ALIASES = {
-    'oom killer': ['03'], 'kernel': ['03'], 'process': ['03'], 'syscall': ['03'], 'cpu': ['03', '09'], 'ram': ['03', '09'],
+    'oom killer': ['03'], 'kernel': ['03'], 'process': ['03'], 'system call': ['03'], 'cpu': ['03', '09'], 'ram': ['03', '09'],
     'cài một app lên server': ['13'], 'deploy tay': ['13'], 'biến môi trường': ['13', '22'],
     'lệnh linux cơ bản': ['04'], 'linux': ['04'], 'shell': ['04'], 'router': ['01'], 'mạng riêng': ['08'],
     'reverse proxy': ['14'], 'chứng chỉ': ['15'], 'log': ['06'], 'git': ['26'], 'yaml': [], 'secret': ['42'], 'database': ['62'], 'đường đi của request trên server': ['02'],
@@ -193,7 +193,7 @@
   searchBtn.addEventListener('click', () => toggleSearch(!searchDrop.classList.contains('open')));
   narrowInput.addEventListener('keydown', (e) => { if (e.key === 'Escape') { toggleSearch(false); searchBtn.focus(); } });
 
-  // Hàng M0-M9: tô module đang đọc và kéo nó vào tầm nhìn nếu hàng đang cuộn ngang.
+  // Hàng M0-M8: tô module đang đọc và kéo nó vào tầm nhìn nếu hàng đang cuộn ngang.
   const shapeRow = document.querySelector('.shape-scroll');
   function markShape(id) {
     shapeRow.querySelectorAll('.shape-tile').forEach((t) => {

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bài 01: TCP/IP, Internet chạy thế nào</title>
 <meta name="description" content="Internet chạy bằng bộ protocol TCP/IP: dữ liệu được cắt thành packet, router tra routing table để chuyển từng packet, các nhà mạng announce đường cho nhau bằng BGP, còn DNS là một hệ thống tên chia theo cấp. Cuối bài bắt packet thật bằng tshark.">
-<link rel="stylesheet" href="../../assets/style.css?v=04240645">
-<link rel="stylesheet" href="../../assets/terms.css?v=04240645">
-<link rel="stylesheet" href="lesson.css?v=864f99f0">
+<link rel="stylesheet" href="../../assets/style.css?v=67fc16d7">
+<link rel="stylesheet" href="../../assets/terms.css?v=67fc16d7">
+<link rel="stylesheet" href="lesson.css?v=4350309b">
 <link rel="icon" href="../../assets/favicon.svg">
 </head>
 <body data-lesson="01">
@@ -27,7 +27,7 @@
   <div class="meta">
     <span class="chip">Lab: Git Bash, PowerShell, Wireshark trên máy bạn</span>
   </div>
-  <figure class="hero-mark mesh" aria-label="Bốn packet của cùng một request đi bốn đường khác nhau qua một lưới router, tới nơi lộn thứ tự, một packet bị mất và được gửi lại, cuối cùng được ráp lại theo sequence number.">
+  <figure class="hero-mark mesh" aria-label="Bốn packet của cùng một request đi bốn đường khác nhau qua một lưới router, tới nơi lộn thứ tự, một packet bị mất và được gửi lại, cuối cùng được ráp lại theo số thứ tự.">
     <svg class="mesh-svg" viewBox="0 0 360 230" aria-hidden="true"></svg>
     <div class="mesh-tray" aria-hidden="true">
       <span class="tray-label">tới nơi</span>
@@ -59,10 +59,11 @@
 
 <h2 id="no-osi-on-the-wire">Không có protocol nào tên OSI</h2>
 
-<p>Bài trước chia mạng thành bảy layer của OSI. Nhưng dùng một chương trình để bắt packet, tức chép lại các packet đi qua
-NIC, rồi đọc từng layer bên trong, việc mà phần Lab cuối bài sẽ làm, thì bạn không gặp protocol nào tên OSI. Bạn gặp
-<button type="button" class="term" data-term="ethernet">Ethernet</button>, IP, TCP, UDP, HTTP và DNS. Trừ Ethernet là chuẩn
-của mạng có dây, các protocol ấy thuộc bộ <strong>TCP/IP</strong>, bộ protocol mà Internet đang chạy.</p>
+<p>Bài trước chia mạng thành bảy layer của OSI. Nhưng nếu bắt packet, tức chép lại các packet đi qua NIC, rồi đọc từng
+layer bên trong thì bạn không gặp protocol nào tên OSI. Phần Lab cuối bài sẽ bắt packet như vậy. Bạn gặp
+<button type="button" class="term" data-term="ethernet">Ethernet</button>, IP, TCP, UDP, HTTP và DNS. Ethernet là chuẩn của
+mạng có dây mà TCP/IP dùng ở layer thấp nhất, chứ không phải protocol của bộ TCP/IP. Các protocol còn lại thuộc bộ
+<strong>TCP/IP</strong>, bộ protocol mà Internet đang chạy.</p>
 
 <p>TCP/IP chia làm bốn layer, ghi trong RFC 1122 năm 1989. RFC (Request for Comments) là loạt văn bản chuẩn của Internet, ai
 cũng đọc miễn phí.</p>
@@ -110,20 +111,19 @@ rồi khép lại.</figcaption>
 <h2 id="history">TCP/IP có trước</h2>
 
 <p>Mô hình OSI và TCP/IP đều chia việc nối mạng thành layer, vậy vì sao Internet chạy bằng protocol của TCP/IP, còn bạn
-không gặp protocol nào tên OSI? Câu trả lời nằm ở thứ tự hai bên ra đời và ở hướng đi của mỗi bên. TCP/IP lớn lên từ một mạng
-đang chạy: ARPANET đã nối máy của các trường đại học và viện nghiên cứu ở Mỹ từ năm 1969, Vint Cerf và Bob Kahn công bố bài
-báo đặt nền cho TCP/IP năm 1974 để mạng ấy nối được với những mạng khác, và protocol được sửa dần theo chỗ nào chạy không
-được.</p>
+không gặp protocol nào tên OSI? Vì TCP/IP có trước, và nó lớn lên từ một mạng đang chạy. Mạng ấy là ARPANET, nối máy của
+các trường đại học và viện nghiên cứu ở Mỹ. Năm 1974, Vint Cerf và Bob Kahn công bố bài báo đặt nền cho TCP/IP để ARPANET nối
+được với những mạng khác, rồi protocol được sửa dần theo chỗ nào chạy không được.</p>
 
-<p>ISO, tổ chức đặt ra các tiêu chuẩn quốc tế, đi ngược lại. Từ năm 1977 họ vẽ mô hình trước, tức mô hình bảy layer của OSI, rồi mới
+<p>ISO, tổ chức đặt ra các tiêu chuẩn quốc tế, đi ngược lại. Họ vẽ mô hình trước, tức mô hình bảy layer của OSI, rồi mới
 tính protocol cho từng layer.</p>
 
 <p>Đặc tả của IP và TCP được công bố thành RFC 791 và RFC 793 năm 1981, và ngày 1/1/1983 cả ARPANET chuyển hẳn sang TCP/IP.
-ISO tới năm 1984 mới công bố mô hình OSI, lúc ấy Internet đã chạy bằng TCP/IP rồi. Đổi một mạng đang có người dùng sang
+Tới khi ISO công bố mô hình OSI thì Internet đã chạy bằng TCP/IP rồi. Đổi một mạng đang có người dùng sang
 protocol khác tốn hơn nhiều so với giữ nguyên, nên TCP/IP ở lại.</p>
 
 <figure class="fig photo">
-  <a class="img-src" href="https://commons.wikimedia.org/wiki/File:CerfKahnMedalOfFreedom.jpg" data-credit="Ảnh: Paul Morse, Nhà Trắng · Wikimedia Commons · public domain, đã chuyển đen trắng" aria-label="Nguồn ảnh: Paul Morse, Nhà Trắng · Wikimedia Commons · public domain"><img src="img/cerf-kahn-2005.webp" width="1030" height="656" loading="lazy" alt="Ba người đàn ông mặc vest đứng trong một căn phòng trang trọng; hai người bên trái và ở giữa đeo huân chương trên cổ."></a>
+  <a class="img-src" href="https://commons.wikimedia.org/wiki/File:CerfKahnMedalOfFreedom.jpg" data-credit="Ảnh: Paul Morse, Nhà Trắng · Wikimedia Commons · public domain, đã phóng 2 lần và chuyển hai tông" aria-label="Nguồn ảnh: Paul Morse, Nhà Trắng · Wikimedia Commons · public domain"><img src="img/cerf-kahn-2005.webp" width="1030" height="656" loading="lazy" alt="Ba người đàn ông mặc vest đứng trong một căn phòng trang trọng; hai người bên trái và ở giữa đeo huân chương trên cổ."></a>
   <figcaption><b>Ảnh 1</b> Vint Cerf (trái) và Bob Kahn (giữa) nhận Huân chương Tự do Tổng thống của Mỹ năm 2005 vì đã góp
   công tạo ra Internet.</figcaption>
 </figure>
@@ -136,30 +136,30 @@ protocol khác tốn hơn nhiều so với giữ nguyên, nên TCP/IP ở lại.
 
 <h2 id="packet-switching">Cắt thành packet, mỗi packet tự đi</h2>
 
-<p>Điện thoại bàn ngày xưa giữ riêng một đường dây cho mỗi cuộc gọi tới khi gác máy, cách làm ấy gọi là circuit switching.
+<p>Điện thoại bàn ngày xưa giữ riêng một đường dây cho mỗi cuộc gọi tới khi gác máy.
 Internet thì không giữ đường cho ai. Dữ liệu được cắt thành packet, packet nào cũng mang đủ địa chỉ nơi gửi và nơi nhận, nên
 router chỉ đọc địa chỉ của packet đang cầm, đẩy packet đi rồi quên luôn. Cách này gọi là <strong>packet switching</strong>, và
 hình động ở đầu trang vẽ lại chuyện ấy.</p>
 
 <figure class="fig photo side">
-  <a class="img-src" href="https://commons.wikimedia.org/wiki/File:Interface_Message_Processor_-_BBN_Arpanet_Router_-_Computer_History_Museum_(2007-11-10_23.06.56_by_Carlo_Nardone).jpg" data-credit="Ảnh: Carlo Nardone · Wikimedia Commons · CC BY-SA 2.0, đã chuyển đen trắng" aria-label="Nguồn ảnh: Carlo Nardone · Wikimedia Commons · CC BY-SA 2.0"><img src="img/imp-arpanet.webp" width="1000" height="700" loading="lazy" alt="Mặt trước một tủ máy màu sáng, có hai hàng đèn tròn, các công tắc gạt và tấm biển ghi Interface Message Processor, developed for the Advanced Research Projects Agency by Bolt Beranek and Newman Inc."></a>
+  <a class="img-src" href="https://commons.wikimedia.org/wiki/File:Interface_Message_Processor_-_BBN_Arpanet_Router_-_Computer_History_Museum_(2007-11-10_23.06.56_by_Carlo_Nardone).jpg" data-credit="Ảnh: Carlo Nardone · Wikimedia Commons · CC BY-SA 2.0, đã chuyển hai tông và cắt khung 10:7" aria-label="Nguồn ảnh: Carlo Nardone · Wikimedia Commons · CC BY-SA 2.0"><img src="img/imp-arpanet.webp" width="1000" height="700" loading="lazy" alt="Mặt trước một tủ máy màu sáng, có hai hàng đèn tròn, các công tắc gạt và tấm biển ghi Interface Message Processor, developed for the Advanced Research Projects Agency by Bolt Beranek and Newman Inc."></a>
   <figcaption><b>Ảnh 2</b> Interface Message Processor (IMP), máy chuyển packet của ARPANET và là tiền thân của router ngày
   nay.</figcaption>
 </figure>
 
 <p>Không ai giữ đường thì hai packet của cùng một request có thể đi hai đường khác nhau, tới nơi lộn thứ tự, hoặc mất khi hàng
 chờ của router bị đầy. IP không lo những chuyện ấy; RFC 791 ghi thẳng rằng IP “does not provide a reliable communication
-facility”. Gửi lại và ráp lại là việc của TCP ở hai đầu, nên router được làm đơn giản, và một router hỏng thì các packet sau
-đi vòng qua router khác.</p>
+facility”. Gửi lại và ráp lại là việc của TCP ở hai đầu, nên router được làm đơn giản. Cũng vì không ai giữ đường, một router
+hỏng thì các packet sau đi vòng qua router khác.</p>
 
 <h2 id="one-request-many-packets">Một lần gọi là bao nhiêu packet</h2>
 
-<p>Một lần <code>curl http://example.com/</code> là 12 packet, mình bắt được trên WSL, một máy Linux chạy bên trong laptop,
-ngày 30/10/2026. Bảng 1 liệt kê 12 packet ấy, còn cách bắt packet thì bạn sẽ làm ở Lab 5.</p>
+<p>Một lần <code>curl http://example.com/</code> là 12 packet. Mình bắt 12 packet ấy ngày 30/10/2026 trên
+<button type="button" class="term" data-term="wsl">WSL</button>, máy Linux chạy bên trong laptop. Bảng 1 liệt kê từng packet, còn cách bắt packet thì bạn sẽ làm ở Lab 5.</p>
 
 <div class="table-scroll">
 <table class="packet-table">
-  <caption><b>Bảng 1</b> 12 packet của một lần <code>curl http://example.com/</code>, đọc từ output của tshark. Độ dài đã
+  <caption><b>Bảng 1</b> 12 packet của một lần <code>curl http://example.com/</code>, đọc từ output của tshark, chương trình bắt packet chạy bằng dòng lệnh. Độ dài đã
   tính cả 14 byte MAC header; máy gửi là 172.21.21.136, example.com là 104.20.23.154.</caption>
   <thead><tr><th>Packet</th><th>Chiều</th><th>Dài (byte)</th><th>Là gì</th></tr></thead>
   <tbody>
@@ -178,10 +178,11 @@ ngày 30/10/2026. Bảng 1 liệt kê 12 packet ấy, còn cách bắt packet th
 </table>
 </div>
 
-<p>Ba packet đầu là three-way handshake, tức hai máy chào nhau ba lượt để mở kết nối, và ba packet cuối là đóng kết nối.
-<code>SYN</code>, <code>ACK</code> và <code>FIN</code> là tên các flag trong TCP header: <code>SYN</code> xin mở, <code>ACK</code>
-báo đã nhận, <code>FIN</code> xin đóng. Request chỉ nằm trong packet 4, câu trả lời nằm trong packet 6 và 7; packet 5, 8 và 9 chỉ
-báo đã nhận.</p>
+<p>Ba packet đầu là three-way handshake, tức hai máy chào nhau ba lượt để mở kết nối, và ba packet cuối là đóng kết nối.</p>
+
+<p>Chữ đứng sau TCP ở cột Là gì là tên các flag trong TCP header. <code>SYN</code> xin mở kết nối, còn <code>FIN</code> xin
+đóng. <code>ACK</code> thì báo đã nhận. Request chỉ nằm trong packet 4, câu trả lời nằm trong packet 6 và 7, còn packet 5, 8
+và 9 chỉ báo đã nhận.</p>
 
 </section>
 
@@ -191,16 +192,17 @@ báo đã nhận.</p>
 
 <h2 id="table">routing table</h2>
 
-<p>Router chọn hướng cho packet dựa vào một bảng, mỗi dòng ghi “Packet tới dải địa chỉ này thì đẩy ra hướng kia”, gọi là
-<strong>routing table</strong>. Laptop của bạn cũng có routing table, vì trước khi packet rời máy, Windows cũng phải
+<p>Router chọn hướng cho packet dựa vào một bảng gọi là <strong>routing table</strong>. Mỗi dòng của bảng ghi “Packet tới
+dải địa chỉ này thì đẩy ra hướng kia”. Laptop của bạn cũng có routing table, vì trước khi packet rời máy, Windows cũng phải
 chọn giao packet cho thiết bị nào.</p>
 
-<p>Routing table ghi dải địa chỉ, viết theo kiểu <code>10.88.88.0/24</code>, trong đó số sau dấu gạch chéo là số bit đầu cố
-định, gọi là <strong>prefix</strong>. Địa chỉ IPv4 có bốn số, mỗi số 8 bit, tổng cộng 32 bit, nên <code>/24</code> cố định ba số
+<p>Routing table ghi dải địa chỉ theo kiểu <code>10.88.88.0/24</code>. Số sau dấu gạch chéo cho biết bao nhiêu bit đầu của
+địa chỉ được cố định; phần bit cố định ấy gọi là <strong>prefix</strong>, còn số kia là độ dài prefix. Địa chỉ IPv4 có bốn số, mỗi số 8 bit, tổng cộng 32 bit, nên <code>/24</code> cố định ba số
 đầu <code>10.88.88</code> và dải có 256 địa chỉ.</p>
 
-<p>Windows ghi prefix theo một kiểu khác gọi là netmask: <code>255.255.255.0</code> là <code>/24</code>,
-<code>255.255.240.0</code> là <code>/20</code>, còn <code>0.0.0.0</code> là <code>/0</code>.</p>
+<p>Windows ghi độ dài prefix theo một kiểu khác gọi là netmask, chẳng hạn netmask <code>255.255.255.0</code> là
+<code>/24</code>. Hình 3 dưới đây còn có netmask <code>255.255.240.0</code>, tức <code>/20</code>. Netmask <code>0.0.0.0</code>
+là <code>/0</code>, tức không cố định bit nào.</p>
 
 <p>Hình 3 là routing table trên laptop của mình, lúc nối một mạng WiFi khác với lúc chạy tracert ở Bài 00, nên cục phát WiFi
 ở đây có địa chỉ <code>10.88.88.88</code>.</p>
@@ -218,18 +220,17 @@ Network Destination        Netmask          Gateway       Interface  Metric
       172.21.16.0    255.255.240.0         On-link       172.21.16.1   5256
 […]</code></pre>
 <figcaption><b>Hình 3</b> Năm dòng của routing table trên Windows, ngày 30/10/2026. Cột Gateway là thiết bị sẽ nhận packet, còn
-<code>On-link</code> nghĩa là máy đích nằm ngay trong mạng ấy.</figcaption>
+<code>On-link</code> nghĩa là máy đích nằm ngay trong mạng ấy. Cột Interface và Metric bài không cần, cứ đọc lướt.</figcaption>
 </figure>
 
-<p>Dòng <code>172.21.16.0/20</code> là mạng ảo nối Windows với <button type="button" class="term" data-term="wsl">WSL</button>,
-máy Linux chạy bên trong laptop; hai dòng bắt đầu bằng <code>127</code> là <code>localhost</code>, còn dòng
-<code>10.88.88.0/24</code> là mạng WiFi. Dòng <code>0.0.0.0/0</code> khớp mọi địa chỉ và giao packet cho cục phát WiFi; dòng ấy gọi
+<p>Dòng <code>172.21.16.0/20</code> là mạng ảo nối Windows với WSL. Hai dòng bắt đầu bằng số 127 là
+<code>localhost</code>, còn dòng <code>10.88.88.0/24</code> là mạng WiFi. Dòng <code>0.0.0.0/0</code> khớp mọi địa chỉ và giao packet cho cục phát WiFi; dòng ấy gọi
 là <strong>default route</strong>.</p>
 
 <h2 id="longest-prefix">Longest prefix match thắng</h2>
 
-<p>Một địa chỉ có thể khớp nhiều dòng cùng lúc, ví dụ <code>127.0.0.1</code> khớp cả <code>0.0.0.0/0</code>,
-<code>127.0.0.0/8</code> lẫn <code>127.0.0.1/32</code>. Khi đó dòng có prefix dài nhất thắng, vì dòng ấy nói về đích cụ thể
+<p>Một địa chỉ có thể khớp nhiều dòng cùng lúc. Địa chỉ <code>127.0.0.1</code> chẳng hạn khớp dòng <code>0.0.0.0/0</code>
+như mọi địa chỉ khác. Nó cũng khớp dòng <code>127.0.0.0/8</code>, và cả dòng <code>127.0.0.1/32</code> ghi riêng cho nó. Khớp nhiều dòng như vậy thì dòng có prefix dài nhất thắng, vì dòng ấy nói về đích cụ thể
 nhất. Luật này gọi là <strong>longest prefix match</strong>, và nhờ luật này mà default route chỉ thắng
 khi không còn dòng nào khác khớp.</p>
 
@@ -270,15 +271,17 @@ Internet.</p>
 <h2 id="loops">Khi hai router đẩy qua đẩy lại</h2>
 
 <p>Routing table có lúc sai, ví dụ router A đẩy packet sang B, còn B lại đẩy packet về A. Để packet không chạy vòng mãi, IP header có
-một ô tên là <strong>TTL</strong> (Time to Live). Máy gửi đặt sẵn một con số vào ô này, Linux là 64, Windows là 128, router
-nào chuyển packet đi cũng trừ con số ấy đi 1, và packet có TTL về 0 thì bị bỏ.</p>
+một ô tên là <strong>TTL</strong> (Time to Live). Máy gửi đặt sẵn một con số vào ô này, chẳng hạn packet mình bắt trên WSL ở
+Hình 9 mang số 64. Router nào chuyển packet đi cũng trừ con số ấy đi 1, và packet có TTL về 0 thì bị bỏ.</p>
 
-<p>Router bỏ packet thường gửi về cho máy gửi một lời báo bằng <strong>ICMP</strong> (Internet Control Message Protocol), protocol báo lỗi ở layer 3. Lời báo vì TTL về 0 tên là Time Exceeded, và địa chỉ gửi của lời báo là địa chỉ của router đã bỏ
-packet.</p>
+<p>Router bỏ packet thường gửi về cho máy gửi một lời báo bằng <strong>ICMP</strong> (Internet Control Message Protocol),
+protocol báo lỗi ở layer 3.</p>
+
+<p>Lời báo vì TTL về 0 tên là Time Exceeded, và địa chỉ gửi của lời báo là địa chỉ của router đã bỏ packet.</p>
 
 <h2 id="tracert-explained">Lệnh tracert ở Bài 00 chạy bằng TTL</h2>
 
-<p>tracert ở Bài 00 dựa vào lời báo ấy. Nó gửi một packet mang TTL 1, router đầu tiên bỏ packet rồi báo về, thế là lộ địa chỉ;
+<p>tracert ở Bài 00 dựa vào lời báo ấy. Nó gửi một packet mang TTL 1, router đầu tiên bỏ packet rồi báo về, thế là tracert biết địa chỉ router ấy;
 rồi nó gửi TTL 2, TTL 3, cứ thế cho tới khi máy đích trả lời bằng một lời đáp ICMP gọi là Echo Reply. Mỗi giá trị TTL được
 gửi ba lần, nên mỗi dòng của tracert có ba con số thời gian.</p>
 
@@ -302,7 +305,8 @@ gửi ba lần, nên mỗi dòng của tracert có ba con số thời gian.</p>
   </ol>
 </div>
 <figcaption><b>Hình 5</b> tracert dò đường bằng TTL. Router nào trừ TTL về 0 thì bỏ packet và gửi Time Exceeded về (packet màu lam
-đi ngược), và danh sách bên dưới ghi thêm một dòng. Ba dòng đầu là kết quả thật ở Lab 2.</figcaption>
+đi ngược), và danh sách bên dưới ghi thêm một dòng. Ba dòng đầu là kết quả thật ở Lab 2; dòng 4 gộp mọi router còn lại, vì đường thật tới facebook.com dài hơn năm
+chặng.</figcaption>
 </figure>
 
 <p>Dòng toàn dấu sao, dòng 6 của tracert ở Bài 00, là router không gửi Time Exceeded về, hoặc có gửi nhưng lời báo bị chặn trên
@@ -317,22 +321,25 @@ gửi ba lần, nên mỗi dòng của tracert có ba con số thời gian.</p>
 <h2 id="as">Mỗi nhà mạng là một AS</h2>
 
 <p>Routing table dài tới cỡ cả Internet thì không ai gõ tay được, nên các nhà mạng tự báo cho nhau. Mạng của một nhà mạng hay một
-công ty lớn, nhìn từ ngoài vào, là một khối có số riêng, gọi là <strong>AS</strong> (Autonomous System). Mạng của
-Facebook là AS32934, và <code>57.144.64.1</code> của facebook.com nằm trong dải <code>57.144.64.0/23</code> của AS này. Các
-AS nối với nhau bằng dây riêng, hoặc qua một điểm trao đổi Internet (IXP) như ở Ảnh 3.</p>
+công ty lớn, nhìn từ ngoài vào, là một khối gọi là <strong>AS</strong> (Autonomous System), và mỗi AS có một số riêng gọi
+là AS number. Mạng của Facebook là AS32934, và <code>57.144.64.1</code> của facebook.com nằm trong dải
+<code>57.144.64.0/23</code> của AS này. Các AS nối với nhau bằng dây riêng, hoặc cùng cắm vào một chỗ đặt sẵn thiết bị cho
+nhiều AS nối nhau, như ở Ảnh 3.</p>
 
 <figure class="fig photo">
-  <a class="img-src" href="https://commons.wikimedia.org/wiki/File:AMS-IX_optical_patch_panel.jpg" data-credit="Ảnh: Fabienne Serriere · Wikimedia Commons · CC BY-SA 3.0, đã cắt khung và chuyển đen trắng" aria-label="Nguồn ảnh: Fabienne Serriere · Wikimedia Commons · CC BY-SA 3.0"><img src="img/amsix-patch-panel.webp" width="1200" height="800" loading="lazy" alt="Một tủ thiết bị nhìn từ trên xuống, hàng trăm sợi cáp quang uốn cong cắm vào các ổ cắm xếp thành nhiều cột, mỗi sợi có nhãn đánh số."></a>
+  <a class="img-src" href="https://commons.wikimedia.org/wiki/File:AMS-IX_optical_patch_panel.jpg" data-credit="Ảnh: Fabienne Serriere · Wikimedia Commons · CC BY-SA 3.0, đã cắt khung và chuyển hai tông" aria-label="Nguồn ảnh: Fabienne Serriere · Wikimedia Commons · CC BY-SA 3.0"><img src="img/amsix-patch-panel.webp" width="1200" height="800" loading="lazy" alt="Một tủ thiết bị nhìn từ trên xuống, hàng trăm sợi cáp quang uốn cong cắm vào các ổ cắm xếp thành nhiều cột, mỗi sợi có nhãn đánh số."></a>
   <figcaption><b>Ảnh 3</b> Tủ đấu cáp quang của AMS-IX, một IXP ở Amsterdam, nơi hàng trăm AS nối với nhau.</figcaption>
 </figure>
 
-<h2 id="bgp-announce">BGP: báo cho nhau “tôi giữ dải này”</h2>
+<h2 id="bgp-announce">BGP: báo cho nhau “dải này ở chỗ tôi”</h2>
 
-<p>Các AS báo đường cho nhau bằng <strong>BGP</strong> (Border Gateway Protocol). Router BGP của Facebook báo cho các AS kế
-bên rằng “dải <code>57.144.64.0/23</code> ở chỗ tôi”, và việc báo như thế gọi là <strong>announce</strong>. AS nhận
-được lời announce thì ghi đường tới dải ấy vào routing table, rồi announce tiếp cho các AS khác.</p>
+<p>Các AS báo đường cho nhau bằng <strong>BGP</strong> (Border Gateway Protocol).</p>
 
-<p>Mỗi AS announce tiếp thì ghi thêm AS number của mình vào đầu. Dãy AS number ấy gọi là <strong>AS path</strong>, ví dụ
+<p>Router chạy BGP của Facebook báo cho các AS kế bên rằng “dải <code>57.144.64.0/23</code> ở chỗ tôi”, và việc báo như thế
+gọi là <strong>announce</strong>. AS nhận được lời announce thì ghi đường tới dải ấy vào routing table, rồi announce tiếp cho
+các AS khác.</p>
+
+<p>Mỗi AS announce tiếp thì ghi thêm AS number của mình vào đầu dãy số đi kèm lời announce. Dãy AS number ấy gọi là <strong>AS path</strong>, ví dụ
 <code>3491 32934</code> nghĩa là đi qua AS3491 rồi tới AS32934 của Facebook.</p>
 
 <figure class="fig">
@@ -344,16 +351,19 @@ bên rằng “dải <code>57.144.64.0/23</code> ở chỗ tôi”, và việc b
     <button class="diagram-btn bgp-announce" type="button">announce lại</button>
   </div>
 </div>
-<figcaption><b>Hình 6</b> Lời announce BGP lan ra từ AS32934, dựng từ các AS path thật tra trên RIPEstat ngày 30/10/2026. Ô
-bên cạnh mỗi AS là AS path mà AS ấy gửi tiếp. Bấm “rút announce” để xem các AS lần lượt xoá đường tới dải này.</figcaption>
+<figcaption><b>Hình 6</b> Lời announce BGP lan ra từ AS32934, dựng từ các AS path thật tra ngày 30/10/2026 trên RIPEstat,
+trang tra cứu dùng ở Lab 4. Ô bên cạnh mỗi AS là AS path mà AS ấy gửi tiếp. Bấm “rút announce” để xem các AS lần lượt xoá đường
+tới dải này. Hình chỉ minh hoạ việc rút announce; hôm 4/10/2021, như đoạn dưới kể, thứ bị rút là announce của các server
+DNS.</figcaption>
 </figure>
 
 <h2 id="facebook-2021">Ngày Facebook tự rút announce</h2>
 
 <p>AS rút announce một dải thì các AS khác xoá đường tới dải ấy, và dải ấy biến khỏi Internet dù máy bên trong vẫn chạy.
-Ngày 4/10/2021, một lệnh bảo trì vô tình cắt mạng nối các data center của Facebook. Server DNS của Facebook được cài để
-tự rút announce khi mất kết nối tới data center, nên tất cả cùng rút, và suốt nhiều giờ không ai đổi được facebook.com
-ra địa chỉ. Vì sao không server nào khác trả lời thay được? Muốn biết thì phải xem DNS tìm một địa chỉ ra sao.</p>
+Ngày 4/10/2021, một lệnh bảo trì vô tình cắt mạng nối các <button type="button" class="term" data-term="data-center">data center</button> của Facebook. Các server DNS của Facebook tự
+announce dải chứa địa chỉ của chính chúng, và được cài để rút announce ấy khi mất kết nối tới data center. Hôm đó mọi server
+DNS cùng rút, nên suốt nhiều giờ không ai đổi được facebook.com ra địa chỉ. Vì sao không server nào khác trả lời thay
+được?</p>
 
 </section>
 
@@ -365,7 +375,10 @@ ra địa chỉ. Vì sao không server nào khác trả lời thay được? Mu�
 
 <p>DNS chia tên ra theo cấp, mỗi cấp do một bên giữ. Cấp trên cùng gọi là root, và root biết ai giữ phần đuôi <code>com</code>;
 server của <code>com</code> biết ai giữ <code>facebook.com</code>; còn server của Facebook mới biết địa chỉ thật của
-<code>facebook.com</code>. Server giữ câu trả lời thật cho một tên gọi là authoritative server cho tên ấy.</p>
+<code>facebook.com</code>.</p>
+
+<p>Server giữ câu trả lời thật cho một tên gọi là authoritative server cho tên ấy. Với <code>facebook.com</code>, đó là các
+server của Facebook.</p>
 
 <h2 id="resolver">Ai đi hỏi từng cấp</h2>
 
@@ -391,14 +404,14 @@ facebook.com.		172800	IN	NS	d.ns.facebook.com.
 
 facebook.com.		60	IN	A	57.144.64.1
 ;; Received 57 bytes from 185.89.218.12#53(c.ns.facebook.com) in 223 ms</code></pre>
-<figcaption><b>Hình 7</b> <code>dig +trace</code> đi từ root xuống, ngày 30/10/2026. Mỗi khối là một câu trả lời, dòng
-<code>Received ... from</code> cho biết ai trả lời. <code>NS</code> nghĩa là “hỏi tiếp server này”, <code>A</code> là địa chỉ
+<figcaption><b>Hình 7</b> <code>dig +trace</code> đi từ root xuống, chạy trong WSL Ubuntu 26.04 bằng dig 9.20.24 ngày
+30/10/2026. Mỗi khối là một câu trả lời, dòng <code>Received […] from</code> cho biết ai trả lời. <code>NS</code> nghĩa là “hỏi tiếp server này”, <code>A</code> là địa chỉ
 IPv4.</figcaption>
 </figure>
 
-<p>Root trả lời rằng muốn biết về <code>com</code> thì hỏi các server của <code>gtld-servers.net</code>; server của
-<code>com</code> trả lời rằng muốn biết về facebook.com thì hỏi bốn server từ <code>a.ns.facebook.com</code> tới
-<code>d.ns.facebook.com</code>; và ở khối cuối, <code>c.ns.facebook.com</code> trả lời <code>57.144.64.1</code>. Năm 2021, bốn
+<p>Root trả lời rằng muốn biết về <code>com</code> thì hỏi các server của <code>gtld-servers.net</code>. Server của
+<code>com</code> lại chỉ tiếp sang bốn server <code>ns.facebook.com</code>. Ở khối cuối, <code>c.ns.facebook.com</code> trả lời
+<code>57.144.64.1</code>. Năm 2021, bốn
 server <code>ns.facebook.com</code> ấy mất đường, nên không resolver nào đi được bước cuối.</p>
 
 <figure class="fig">
@@ -417,7 +430,7 @@ server <code>ns.facebook.com</code> ấy mất đường, nên không resolver n
   <p class="dw-log" aria-live="polite">bấm “hỏi” để resolver đi hỏi từng cấp</p>
   <div class="dw-btns"><button class="diagram-btn dw-ask" type="button">hỏi</button><button class="diagram-btn dw-ask2" type="button">hỏi lại ngay</button></div>
 </div>
-<figcaption><b>Hình 8</b> Resolver đi hỏi từng cấp rồi cất câu trả lời vào cache . Bấm “hỏi lại ngay” thì
+<figcaption><b>Hình 8</b> Resolver đi hỏi từng cấp rồi cất câu trả lời vào cache, chỗ cất tạm của resolver. Bấm “hỏi lại ngay” thì
 resolver trả lời từ cache mà không đi hỏi ai.</figcaption>
 </figure>
 
@@ -425,11 +438,13 @@ resolver trả lời từ cache mà không đi hỏi ai.</figcaption>
 
 <p>Câu trả lời cuối ở Hình 7 có số <code>60</code>, và số ấy cũng gọi là TTL, nhưng khác TTL trong IP header: ở đây nó là số giây
 câu trả lời còn được giữ, còn TTL trong IP header là số router packet còn được đi qua. Trong 60 giây ấy, resolver giữ câu trả
-lời trong cache, tức chỗ cất tạm, ai hỏi lại thì resolver trả lời luôn mà khỏi đi hỏi ba cấp. Vì có cache nên đổi địa chỉ một domain
-thì phải chờ hết TTL mọi người mới thấy địa chỉ mới. Cũng vì TTL chỉ có 60 giây, nên hôm 4/10/2021 cache của các resolver hết hạn
-rất nhanh, và không ai còn giữ địa chỉ của facebook.com để đưa thay.</p>
+lời trong cache, ai hỏi lại thì resolver trả lời luôn mà khỏi đi hỏi ba cấp. Vì có cache nên đổi địa chỉ một domain thì phải
+chờ hết TTL mọi người mới thấy địa chỉ mới.</p>
 
-<p>Giờ ghép lại cho cú like. Resolver hỏi root, <code>com</code>, rồi <code>ns.facebook.com</code> để có
+<p>Lần mình tra ngày 30/10/2026, câu trả lời cho facebook.com chỉ được giữ 60 giây. Nếu hồi 2021 TTL cũng ngắn như vậy thì hôm 4/10/2021 cache của
+các resolver hết hạn rất nhanh, và không ai còn giữ địa chỉ của facebook.com để đưa thay.</p>
+
+<p>Giờ ghép lại cho cú like. Resolver hỏi root, rồi server của <code>com</code>, rồi server của Facebook để có
 <code>57.144.64.1</code>. Laptop tra routing table, chỉ dòng <code>0.0.0.0/0</code> khớp, nên đẩy packet cho cục phát WiFi. Router
 của nhà mạng cũng tra bảng như thế, và dòng cho <code>57.144.64.0/23</code> có trong bảng của họ là nhờ AS32934 announce
 bằng BGP.</p>
@@ -440,9 +455,8 @@ bằng BGP.</p>
 <section class="part" id="lab">
 <header class="part-head"><span class="part-ttl" aria-hidden="true"><b>TTL</b><em>58</em></span><p class="part-title">lab</p><p class="part-note">Routing table, TTL, DNS, BGP và bắt packet</p></header>
 
-<p>Lab dùng ba chương trình trên Windows. Git Bash, cửa sổ dòng lệnh đi kèm khi cài Git for Windows, chạy <code>route</code>,
-<code>ping</code>, <code>nslookup</code> và <code>curl</code>; bạn mở nó bằng cách bấm phím Windows, gõ <code>git bash</code> rồi
-bấm Enter. PowerShell, cửa sổ dòng lệnh có sẵn của Windows, chạy một lệnh hỏi DNS ở Lab 3; bạn mở nó cũng bằng phím Windows, gõ
+<p>Lab dùng ba chương trình trên Windows. Git Bash là cửa sổ dòng lệnh đi kèm khi cài Git for Windows, và phần lớn lệnh
+trong lab gõ vào đây. Bạn mở nó bằng cách bấm phím Windows, gõ <code>git bash</code> rồi bấm Enter. PowerShell, cửa sổ dòng lệnh có sẵn của Windows, chạy một lệnh hỏi DNS ở Lab 3; bạn mở nó cũng bằng phím Windows, gõ
 <code>powershell</code> rồi bấm Enter. Còn <button type="button" class="term" data-term="wireshark">Wireshark</button> bản có giao
 diện dùng ở Lab 5, cách cài nằm ngay trong lab ấy.</p>
 
@@ -450,7 +464,7 @@ diện dùng ở Lab 5, cách cài nằm ngay trong lab ấy.</p>
 <code>$</code>, còn PowerShell in <code>PS C:\Users\&lt;tên bạn&gt;&gt;</code>, trang này viết gọn thành <code>PS&gt;</code>. Nên
 trong các khối dưới, dòng mở đầu bằng <code>$</code> là lệnh gõ vào Git Bash, dòng mở đầu bằng <code>PS&gt;</code> là lệnh gõ vào
 PowerShell. Bạn gõ phần đứng sau prompt rồi bấm Enter; các dòng còn lại là output máy in ra. Output là của máy mình, Windows 11,
-chạy ngày 14/11/2026 trừ khi khối output ghi ngày khác; chỗ có <code>...</code> là mình lược bớt.</p>
+chạy ngày 14/11/2026 trừ chỗ có ghi ngày khác; chỗ có <code>[…]</code> là mình lược bớt.</p>
 
 <h2 id="lab-1">Lab 1: đọc routing table của máy bạn</h2>
 
@@ -459,14 +473,14 @@ chạy ngày 14/11/2026 trừ khi khối output ghi ngày khác; chỗ có <code
 
 <pre><code>$ route print -4</code></pre>
 
-<p>Tìm khối <code>IPv4 Route Table</code>, rồi tìm dòng có Network Destination là <code>0.0.0.0</code> và Netmask là
+<p>Tìm khối <code>IPv4 Route Table</code>, rồi tìm dòng mà cả cột Network Destination lẫn cột Netmask đều ghi
 <code>0.0.0.0</code>. Đó là default route, và cột Gateway của dòng ấy là địa chỉ cục phát WiFi của bạn, giống dòng đầu của
-Hình 3. Máy bạn có thể nhiều dòng hơn hay ít dòng hơn Hình 3, tuỳ số NIC và mạng ảo đang bật.</p>
+Hình 3. Máy bạn có thể có nhiều dòng hơn hay ít dòng hơn Hình 3, tuỳ số NIC và mạng ảo đang bật.</p>
 
 <h2 id="lab-2">Lab 2: tự dò từng chặng bằng TTL</h2>
 
 <p>Lệnh <code>ping</code> gửi packet tới một máy rồi chờ máy ấy trả lời. Trên Windows, option <code>-i</code> đặt TTL cho packet, còn
-<code>-n 1</code> bảo ping chỉ gửi một packet. Đặt TTL nhỏ hơn số chặng thì packet chết giữa đường, và bạn nhận về lời báo Time
+<code>-n 1</code> bảo ping chỉ gửi một packet. Đặt TTL nhỏ hơn số chặng thì packet bị bỏ giữa đường, và bạn nhận về lời báo Time
 Exceeded, Windows in thành <code>TTL expired in transit</code>. Gõ lần lượt ba lệnh trong khối dưới vào Git Bash, mỗi lệnh bấm
 Enter một lần rồi chờ output in xong mới gõ lệnh sau.</p>
 
@@ -475,12 +489,14 @@ Pinging facebook.com [57.144.64.1] with 32 bytes of data:
 Reply from 10.88.88.88: TTL expired in transit.
 
 $ ping -n 1 -i 2 facebook.com
+[…]
 Reply from (router nhà mạng, đã ẩn): TTL expired in transit.
 
 $ ping -n 1 -i 3 facebook.com
+[…]
 Reply from (router nhà mạng, đã ẩn): TTL expired in transit.</code></pre>
 
-<p>Ba dòng này là ba dòng đầu của tracert, làm bằng tay. Bỏ option <code>-i</code> thì packet đi với TTL mặc định và tới được
+<p>Ba lệnh này mình chạy ngày 30/10/2026. Ba dòng <code>Reply from</code> là ba dòng đầu của tracert, làm bằng tay. Bỏ option <code>-i</code> thì packet đi với TTL mặc định và tới được
 facebook.com. Lệnh ấy cũng gõ vào Git Bash:</p>
 
 <pre><code>$ ping -n 1 facebook.com
@@ -491,55 +507,43 @@ Reply from 57.144.64.1: bytes=32 time=24ms TTL=51</code></pre>
 
 <h2 id="lab-3">Lab 3: đi hỏi DNS từng cấp</h2>
 
-<p>Hình 7 là resolver đi hỏi từng cấp. Bạn tự làm lại các bước ấy bằng <code>nslookup</code>, lệnh hỏi DNS có sẵn trong
+<p>Ở Hình 7, <code>dig</code> làm lại từng bước mà resolver đi hỏi. Bạn tự làm lại các bước ấy bằng <code>nslookup</code>, lệnh hỏi DNS có sẵn trong
 Windows. Viết địa chỉ một server DNS ở cuối lệnh thì <code>nslookup</code> hỏi thẳng server ấy chứ không hỏi resolver, còn
 option <code>-norecurse</code> dặn server đừng đi hỏi hộ, biết tới đâu thì trả lời tới đó. Hỏi root trước;
 <code>198.41.0.4</code> là địa chỉ của <code>a.root-servers.net</code>. Gõ lệnh dưới vào Git Bash.</p>
 
 <pre><code>$ nslookup -norecurse facebook.com 198.41.0.4
-in-addr.arpa	nameserver = f.in-addr-servers.arpa
-...
-Server:  UnKnown
-Address:  198.41.0.4
-
+[…]
 Name:    facebook.com
 Served by:
 - l.gtld-servers.net
 	  192.41.162.30
 	  2001:500:d937::30
 	  com
-- j.gtld-servers.net
-	  192.48.79.30
-	  2001:502:7094::30
-...</code></pre>
+[…]</code></pre>
 
-<p>Mấy dòng trước <code>Server:</code> là <code>nslookup</code> đi hỏi tên của chính server ấy, bỏ qua được. Câu trả lời
-nằm dưới dòng <code>Name:</code>: root không biết facebook.com ở đâu, nên chỉ sang các server giữ <code>com</code>, như
-<code>l.gtld-servers.net</code>. Hỏi tiếp một server của <code>com</code>; <code>192.5.6.30</code> là
+<p>Câu trả lời nằm dưới dòng <code>Name:</code>, còn các dòng phía trên bỏ qua được. Root không biết facebook.com ở đâu,
+nên chỉ sang các server giữ <code>com</code>, như <code>l.gtld-servers.net</code>. Hỏi tiếp một server của <code>com</code>; <code>192.5.6.30</code> là
 <code>a.gtld-servers.net</code>. Lệnh này cũng gõ vào Git Bash.</p>
 
 <pre><code>$ nslookup -norecurse facebook.com 192.5.6.30
-...
+[…]
 Name:    facebook.com
 Served by:
 - a.ns.facebook.com
 	  129.134.30.12
 	  2a03:2880:f0fc:c:face:b00c:0:35
 	  facebook.com
-- b.ns.facebook.com
-	  129.134.31.12
-	  2a03:2880:f0fd:c:face:b00c:0:35
-	  facebook.com
-...</code></pre>
+[…]</code></pre>
 
 <p>Lần này <code>com</code> chỉ sang <code>a.ns.facebook.com</code>, authoritative server của facebook.com. Còn một bước
 nữa là hỏi chính server ấy, và để thấy TTL của câu trả lời thì dùng <code>Resolve-DnsName</code>, lệnh hỏi DNS của
 PowerShell, vì nó in TTL thành một cột riêng. Bạn mở PowerShell như ở đầu lab rồi gõ lần lượt ba lệnh <code>Resolve-DnsName</code>
 trong khối dưới; dòng mở đầu bằng <code>#</code> là lời nhắc của mình, không gõ dòng ấy.</p>
 
-<p>Option <code>-Type A</code> chỉ xin địa chỉ IPv4, <code>-Server</code> chọn server để hỏi, <code>-NoRecursion</code> giống
-<code>-norecurse</code> của <code>nslookup</code>; bỏ <code>-Server</code> thì lệnh hỏi resolver như mọi chương trình trên
-máy.</p>
+<p>Option <code>-Type A</code> chỉ xin địa chỉ IPv4. Option <code>-Server</code> chọn server để hỏi, và bỏ
+<code>-Server</code> thì lệnh hỏi resolver như mọi chương trình trên máy. Còn <code>-NoRecursion</code> giống
+<code>-norecurse</code> của <code>nslookup</code>.</p>
 
 <pre><code>PS&gt; Resolve-DnsName facebook.com -Type A -Server a.ns.facebook.com -NoRecursion
 
@@ -560,34 +564,36 @@ Name                                           Type   TTL   Section    IPAddress
 ----                                           ----   ---   -------    ---------
 facebook.com                                   A      40    Answer     57.144.64.1</code></pre>
 
-<p>Authoritative server lúc nào cũng trả TTL 60. Hỏi qua resolver thì lần đầu cũng 60, vì resolver vừa đi hỏi xong, còn 20
-giây sau chỉ còn 40, vì resolver lấy câu trả lời trong cache và TTL đã đếm lùi trong lúc nằm đó. Chạy lại tới khi TTL về gần 0
-thì lần sau nó nhảy lên 60, nghĩa là resolver đã bỏ câu trả lời cũ và đi hỏi lại.</p>
+<p>Hỏi thẳng authoritative server thì TTL là 60. Hỏi qua resolver thì lần chạy của mình cũng ra 60, vì resolver vừa đi hỏi
+xong; máy bạn có thể ra số nhỏ hơn nếu có người vừa hỏi tên này qua cùng resolver. 20 giây sau chỉ còn 40, vì resolver lấy
+câu trả lời trong cache và TTL đã đếm lùi trong lúc nằm đó.</p>
 
 <h2 id="lab-4">Lab 4: tra AS của một địa chỉ</h2>
 
-<p>RIPEstat, dịch vụ tra cứu của RIPE NCC, trả lời bằng JSON qua một URL, nên gọi bằng <code>curl</code> là đủ; option
-<code>-s</code> bảo curl không in thanh tiến độ. Gõ lệnh dưới vào Git Bash; máy cần có mạng.</p>
+<p>RIPEstat là trang tra cứu số liệu về dải địa chỉ và AS. Nó trả kết quả bằng <button type="button" class="term" data-term="json">JSON</button> khi bạn gọi một địa chỉ web, nên gọi
+bằng <code>curl</code> là đủ; option <code>-s</code> bảo curl không in thanh tiến độ. Gõ lệnh dưới vào Git Bash; máy cần có
+mạng.</p>
 
 <pre><code>$ curl -s "https://stat.ripe.net/data/prefix-overview/data.json?resource=57.144.64.1"</code></pre>
 
-<p>Khối JSON trả về khá dài, mình rút ra ba trường cần đọc.</p>
+<p>Khối JSON trả về khá dài. Mình rút ra ba trường cần đọc từ lần tra ngày 30/10/2026.</p>
 
 <pre><code>"resource": "57.144.64.0/23",
 "announced": true,
-"asns": [ { "asn": 32934, "holder": "FACEBOOK - Facebook, Inc." } ]</code></pre>
+"asns": [ { "asn": 32934, […] } ]</code></pre>
 
-<p><code>announced</code> cho biết dải đang được announce trên BGP, còn <code>asns</code> là AS announce dải ấy. Thử với địa
-chỉ các router trong tracert ở Bài 00 thì bạn sẽ thấy từ dòng 10, packet đã vào mạng của Facebook. Địa chỉ nào ra
-<code>"announced": false</code> thì tra xem ai đăng ký dải chứa nó, cũng qua RIPEstat, bằng lệnh dưới gõ vào Git Bash:</p>
+<p><code>announced</code> cho biết dải đang được announce trên BGP, còn <code>asns</code> là AS đang announce dải ấy. Thử với
+địa chỉ các router trong tracert ở Bài 00 thì bạn sẽ thấy từ dòng 10, packet đã vào mạng của Facebook. Địa chỉ nào ra
+<code>"announced": false</code> thì tra xem ai đăng ký dải chứa nó, cũng qua RIPEstat. Lệnh dưới tra thử địa chỉ ở dòng 11
+của tracert Bài 00, <code>147.75.211.10</code>; bạn gõ nó vào Git Bash.</p>
 
 <pre><code>$ curl -s "https://stat.ripe.net/data/whois/data.json?resource=147.75.211.10"
-...{"key":"inetnum","value":"147.75.208.0/20",...}
-{"key":"netname","value":"FB-NET-208-20",...}
-{"key":"country","value":"IL",...}...</code></pre>
+[…]{"key":"inetnum","value":"147.75.208.0/20",[…]}
+{"key":"netname","value":"FB-NET-208-20",[…]}
+{"key":"country","value":"IL",[…]}[…]</code></pre>
 
 <p>Trường <code>netname</code> là tên người đăng ký đặt cho dải. Dải <code>147.75.208.0/20</code> mang tên
-<code>FB-NET-208-20</code>, tức vẫn là của Facebook, chỉ là lúc ấy không được announce trên BGP.</p>
+<code>FB-NET-208-20</code>, tên có chữ FB nên có lẽ dải này cũng của Facebook.</p>
 
 <h2 id="lab-5">Lab 5: bắt packet bằng Wireshark</h2>
 
@@ -601,25 +607,25 @@ chỉ các router trong tracert ở Bài 00 thì bạn sẽ thấy từ dòng 10
   <span class="kw"><i class="key k-blue" aria-hidden="true"></i>UDP header</span>, và cuối cùng là câu hỏi DNS.</figcaption>
 </figure>
 
+<p>Mình chưa chạy lại lab này bằng Wireshark bản Windows, nên các bước dưới tả thứ bạn nên thấy, chưa phải output mình đã
+ghi lại. Bảng 1 và Hình 9 là packet mình bắt ngày 30/10/2026 bằng <code>tshark</code>, bản dòng lệnh của Wireshark, trong WSL.
+Địa chỉ IP, port và số byte trên máy bạn sẽ khác, còn thứ tự các layer và vị trí từng ô trong header thì giống.</p>
+
 <ol class="lab-steps">
   <li>Tải bộ cài Windows ở trang <a href="https://www.wireshark.org/download.html">wireshark.org/download.html</a> rồi cài,
   giữ các lựa chọn mặc định. Bộ cài cài kèm Npcap, phần giúp Wireshark đọc được packet đi qua NIC trên Windows.</li>
-  <li>Mở Wireshark. Màn đầu liệt kê các NIC, mỗi NIC kèm một đường lượn nhỏ; NIC đang có mạng thì đường ấy nhấp nhô, thường
-  tên là Wi-Fi hay Ethernet.</li>
-  <li>Ở ô <em>using this filter</em> phía trên danh sách, gõ <code>tcp port 80</code>. Đây là capture filter: Wireshark chỉ
-  giữ packet đi tới hay đi từ port 80, nên danh sách không lẫn packet của các chương trình khác. Rồi bấm đúp vào NIC đang
+  <li>Mở Wireshark. Màn đầu liệt kê các NIC, mỗi NIC kèm một đường lượn nhỏ. NIC đang có mạng, thường tên là Wi-Fi hay
+  Ethernet, có đường lượn nhấp nhô.</li>
+  <li>Ở ô <em>using this filter</em> phía trên danh sách, gõ <code>tcp port 80</code>. Chữ ấy là capture filter, bảo Wireshark
+  chỉ giữ packet đi tới hay đi từ port 80, nên danh sách không lẫn packet của các chương trình khác. Rồi bấm đúp vào NIC đang
   nhấp nhô để bắt đầu bắt.</li>
   <li>Sang Git Bash, chạy <code>curl -s -o /dev/null http://example.com/</code>. Option <code>-o /dev/null</code> bỏ phần thân
   trang đi cho Git Bash khỏi in ra cả trang HTML.</li>
-  <li>Quay lại Wireshark, bấm nút hình vuông đỏ trên thanh công cụ để dừng. Danh sách còn khoảng 12 packet, giống Bảng 1.</li>
-  <li>Bấm vào packet có cột Info ghi <code>GET / HTTP/1.1</code>, thường là packet số 4. Khung giữa bóc packet ấy thành từng
+  <li>Quay lại Wireshark, bấm nút hình vuông đỏ trên thanh công cụ để dừng. Danh sách nên còn khoảng 12 packet, giống Bảng 1.</li>
+  <li>Bấm vào packet có cột Info ghi <code>GET / HTTP/1.1</code>, ở Bảng 1 là packet số 4. Khung giữa bóc packet ấy thành từng
   layer như Ảnh 4, khung dưới in mọi byte của nó dạng
   <button type="button" class="term" data-term="hex">hex</button>, như Hình 9.</li>
 </ol>
-
-<p>Mình chưa chạy lại lab này bằng Wireshark bản Windows. Bảng 1 và Hình 9 là packet mình bắt ngày 30/10/2026 bằng
-<code>tshark</code>, bản dòng lệnh của Wireshark, trong WSL, nên địa chỉ IP, port và số byte trên máy bạn sẽ khác, còn thứ tự
-các layer và vị trí từng ô trong header thì giống.</p>
 
 <figure class="fig">
 <div class="dissect">
@@ -647,8 +653,9 @@ các layer và vị trí từng ô trong header thì giống.</p>
 layer nào; rê chuột lên một byte để biết byte ấy nằm trong ô nào của header.</figcaption>
 </figure>
 
-<p>14 byte đầu là MAC header, 20 byte tiếp theo là IP header. Trong IP header, byte ghi <code>40</code> là TTL: <code>40</code> ở
-đây là số hex, đổi sang số thường là 64. Tám byte <code>ac 15 15 88 68 14 17 9a</code> là hai địa chỉ IP. 32 byte sau đó là TCP
+<p>14 byte đầu là MAC header, 20 byte tiếp theo là IP header. Trong IP header, TTL nằm ở byte 22, đếm từ 0 như Hình 9,
+và ghi <code>40</code>. Số ấy viết bằng hex, đổi sang số thường là 64. Byte 20 cũng ghi <code>40</code>, nhưng byte ấy
+thuộc ô flag chứ không phải TTL. Tám byte <code>ac 15 15 88 68 14 17 9a</code> là hai địa chỉ IP. 32 byte sau đó là TCP
 header, mở đầu bằng port 47430 của curl và port 80 của server, còn 75 byte cuối là request HTTP, đọc thẳng được bằng mắt ở cột
 chữ bên phải.</p>
 
@@ -665,6 +672,9 @@ chữ bên phải.</p>
   <a href="https://www.rfc-editor.org/rfc/rfc791">rfc-editor.org/rfc/rfc791</a></li>
   <li>RFC 792, <em>Internet Control Message Protocol</em> (1981). Lời báo Time Exceeded và cặp tin Echo.
   <a href="https://www.rfc-editor.org/rfc/rfc792">rfc-editor.org/rfc/rfc792</a></li>
+  <li>RFC 793, <em>Transmission Control Protocol</em> (1981). Bản đặc tả TCP năm 1981 mà bài nhắc; RFC 9293 ở dòng dưới là bản
+  thay cho nó.
+  <a href="https://www.rfc-editor.org/rfc/rfc793">rfc-editor.org/rfc/rfc793</a></li>
   <li>RFC 9293, <em>Transmission Control Protocol (TCP)</em>. Three-way handshake, sequence number và việc gửi lại.
   <a href="https://www.rfc-editor.org/rfc/rfc9293">rfc-editor.org/rfc/rfc9293</a></li>
   <li>RFC 4632, <em>Classless Inter-domain Routing (CIDR)</em>. Cách viết prefix có dấu gạch chéo.
@@ -714,8 +724,8 @@ chữ bên phải.</p>
 
 </div>
 
-<script src="../../assets/app.js?v=04240645"></script>
-<script src="../../assets/terms.js?v=04240645"></script>
-<script src="lesson.js?v=d432da7d"></script>
+<script src="../../assets/app.js?v=67fc16d7"></script>
+<script src="../../assets/terms.js?v=67fc16d7"></script>
+<script src="lesson.js?v=cae17d38"></script>
 </body>
 </html>

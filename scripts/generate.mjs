@@ -10,7 +10,7 @@
  *   README.md:    mục lục dạng markdown cho GitHub
  *   assets/readme/: ảnh SVG cho README (xem scripts/readme-art.mjs)
  *
- * Trang từng bài (lessons/NN-slug/) do tay viết khi học tới bài đó; script KHÔNG sinh trang khung.
+ * Trang từng bài (lessons/NN-slug/) do tay viết khi học tới bài đó; script không sinh trang khung.
  * Bài nào chưa có trang thì trang chủ và README chỉ ghi tên, không đặt link.
  *
  * Mỗi bài trong curriculum.json có: id, slug, title, desc (khái niệm làm được gì, vướng ở đâu),
@@ -141,7 +141,7 @@ const indexHtml = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f3eee4">
 <title>${esc(meta.title)}: lộ trình</title>
-<meta name="description" content="${esc(meta.subtitle)}, ${allLessons.length} bài, ${modules.length} module, từ bảy tầng OSI tới Kubernetes, GitOps và vận hành.">
+<meta name="description" content="${esc(meta.subtitle)}, ${allLessons.length} bài, ${modules.length} module, từ bảy layer OSI tới Kubernetes, GitOps và vận hành.">
 <link rel="stylesheet" href="assets/home.css?v=${HOME_V}">
 <link rel="stylesheet" href="assets/terms.css?v=${HOME_V}">
 <link rel="icon" href="assets/favicon.svg">
@@ -219,8 +219,8 @@ const readme = `<a href="${SITE}"><img src="assets/readme/card.svg" width="100%"
 # ${meta.title}
 
 Khoá tự học DevOps bằng tiếng Việt, viết cho người đã làm được app Java, Spring Boot nhưng chưa làm việc với server, mạng,
-container hay Kubernetes. Khoá đi từ đường đi của một request trên Internet tới lúc đưa app lên cụm Kubernetes và theo dõi app
-khi nó đã chạy. Mình viết khoá này trong lúc tự học, học tới đâu viết tới đó, nên phần lớn bài trong mục lục dưới đây mới có
+container hay Kubernetes. Khoá bắt đầu từ đường đi của một request trên Internet, rồi tới lúc đưa app lên cluster Kubernetes và
+theo dõi app khi nó đã chạy. Mình viết khoá này trong lúc tự học, học tới đâu viết tới đó, nên phần lớn bài trong mục lục dưới đây mới có
 tên, chưa có nội dung. Bài đã viết thì tên bài có link sang bản web.
 
 Bản web của khoá nằm ở ${SITE}.

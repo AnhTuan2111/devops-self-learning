@@ -1,7 +1,7 @@
 /* Riêng Bài 00: trang dựng như một tòa nhà bảy tầng. Đầu trang là tấm poster bảy dải layer trải hết bề ngang, request like
    rơi qua từng dải; thang máy là một hàng ngang dính dưới thanh đầu trang; mỗi phần của bài là một tầng, số layer in to ở lề
-   trái. Chữ, ảnh, khối chú thích, bảng vẫn lấy từ assets/style.css; tệp này thêm bố cục và bốn sơ đồ chạy lặp (hai tòa
-   nhà, đường đi, máy đóng gói, ba máy). Hành vi ở lesson.js. */
+   trái. Chữ, ảnh, khối chú thích, bảng vẫn lấy từ assets/style.css; file này thêm bố cục và bốn sơ đồ chạy lặp (hai tòa
+   nhà, đường đi, máy bạn gắn header, ba máy). Hành vi ở lesson.js. */
 
 /* Mỗi tầng một màu, xoay đỏ, vàng, lam, đen như vòng hình của repo */
 .c7, .c3 { --t: var(--red);    --t-on: #fff; }
@@ -61,8 +61,8 @@
   .tower .floor b { font-size: 22px; }
   .tower .floor span { padding-left: 14px; }
 }
-/* Request like: rơi qua từng dải, qua layer 4, 3, 2 thì bọc thêm một header màu ở bên trái */
-/* Chạy bằng transform chứ không bằng top, width: JS đặt translateY, ba header màu mở ra bằng scaleX */
+/* Request like: rơi qua từng dải, qua layer 6 (TLS), 4, 3, 2 thì bọc thêm một header màu ở bên trái, khớp Hình 4 */
+/* Chạy bằng transform chứ không bằng top, width: JS đặt translateY, bốn header màu mở ra bằng scaleX */
 .packet {
   position: absolute; right: 16px; top: 0; height: 26px; display: flex;
   transition: transform .32s cubic-bezier(.6, 0, .3, 1), opacity .3s; pointer-events: none;
@@ -71,10 +71,11 @@
   position: absolute; top: 0; bottom: 0; width: 14px; transform: scaleX(0); transform-origin: right;
   transition: transform .25s;
 }
-.packet .w4 { right: 100%; background: var(--ink); }
-.packet .w3 { right: calc(100% + 14px); background: var(--red); }
-.packet .w2 { right: calc(100% + 28px); background: var(--yellow); }
-.packet.has4 .w4, .packet.has3 .w3, .packet.has2 .w2 { transform: scaleX(1); }
+.packet .w6 { right: 100%; background: var(--blue); }
+.packet .w4 { right: calc(100% + 14px); background: var(--ink); }
+.packet .w3 { right: calc(100% + 28px); background: var(--red); }
+.packet .w2 { right: calc(100% + 42px); background: var(--yellow); }
+.packet.has6 .w6, .packet.has4 .w4, .packet.has3 .w3, .packet.has2 .w2 { transform: scaleX(1); }
 .packet b {
   display: grid; place-items: center; padding: 0 10px; background: var(--ink); color: var(--yellow);
   font: 800 13px/1 var(--f-display); text-transform: lowercase; outline: 2px solid var(--surface);

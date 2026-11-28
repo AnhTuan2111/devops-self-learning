@@ -1,5 +1,5 @@
 /* Riêng Bài 03: màn hình chia đôi. Cột trái rộng là chữ, cột phải hẹp là cái máy (Hình 1), dính trên màn hình và đổi cảnh
-   theo đoạn đang đọc: bốn món phần cứng, tệp jar thành process, bảng listening port, system call, chia CPU, chia RAM, OOM
+   theo đoạn đang đọc: bốn món phần cứng, file jar thành process, bảng listening port, system call, chia CPU, chia RAM, OOM
    killer. Ở màn hẹp, cái máy đứng trên đầu bài và tự chạy qua các cảnh. Chữ, ảnh, bảng, khối code lấy từ assets/style.css;
    hành vi ở lesson.js. */
 
@@ -234,7 +234,7 @@
   .machine { max-height: calc(100vh - var(--topbar-h, 0px) - 20px); overflow-y: auto; }
 }
 
-/* Ô sáng lên thì chuyển động: việc của kernel nảy lên, tệp và dòng port đang dùng nhích vào */
+/* Ô sáng lên thì chuyển động: việc của kernel nảy lên, file và dòng port đang dùng nhích vào */
 .kernel-jobs span.on { animation: pop-in .34s cubic-bezier(.2, .8, .2, 1); }
 .file.on, .ports tr.on td { animation: lit-in .34s cubic-bezier(.2, .8, .2, 1); }
 /* Output dài trong cột chữ xuống dòng thay vì bị cắt ở mép cột */

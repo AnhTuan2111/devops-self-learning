@@ -255,6 +255,7 @@
 }
 .answer { max-width: 86ch; margin: 26px 0 0; padding: 16px 20px; background: var(--ink); color: var(--paper); }
 .answer p { margin: 0; }
+.answer p + p { margin-top: 12px; }
 .answer code { background: #2b2925; color: var(--paper); }
 
 /* ---------------- Lab: từng bước một hàng ---------------- */
@@ -316,8 +317,8 @@ details.raw > p { margin-top: 8px; }
 .stop-pos { display: block; margin-top: 8px; font: 600 14px/1.2 var(--f-display); font-style: normal; text-transform: lowercase; color: var(--ink-3); }
 /* Hai chặng liền nhau cách nhau đủ xa, chữ của đoạn trước không sát vạch của chặng sau */
 .stops-intro { margin-bottom: 48px; }
-/* Ô chặng trên điện thoại: tên miền dài xuống dòng thay vì tràn khỏi ô */
-/* Điện thoại hẹp: ba ô một hàng để tên miền đủ chỗ trên một dòng */
+/* Ô chặng trên điện thoại: domain dài xuống dòng thay vì tràn khỏi ô */
+/* Điện thoại hẹp: ba ô một hàng để domain đủ chỗ trên một dòng */
 @media (max-width: 560px) {
   .lane-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .lane-local .st[data-st="app"], .lane-local .st[data-st="db"] { grid-column: auto; grid-row: auto; }

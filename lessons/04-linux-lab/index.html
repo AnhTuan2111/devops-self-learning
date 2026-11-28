@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bài 04: Phòng lab: Linux trên máy Windows</title>
 <meta name="description" content="Phần lớn server chạy Linux, còn máy của bạn chạy Windows. WSL2 cho bạn một máy Linux có kernel thật ngay trong Windows. Bài dựng máy đó, tập gõ lệnh trong shell, rồi chạy app Spring Boot mẫu trên Linux.">
-<link rel="stylesheet" href="../../assets/style.css?v=04240645">
-<link rel="stylesheet" href="../../assets/terms.css?v=04240645">
+<link rel="stylesheet" href="../../assets/style.css?v=67fc16d7">
+<link rel="stylesheet" href="../../assets/terms.css?v=67fc16d7">
 <link rel="stylesheet" href="lesson.css?v=4ee0b0f8">
 <link rel="icon" href="../../assets/favicon.svg">
 </head>
@@ -64,21 +64,20 @@ Linux</code></pre>
 do kernel Linux ghi. Windows có kernel riêng, lúc hết RAM thì không giết process như OOM killer mà báo lỗi cho chương trình đang
 xin thêm RAM, và log của kernel Windows cũng không đọc bằng <code>dmesg</code>.</p>
 
-<p>Thế Git Bash có lấy được dòng ấy không? Nhìn qua thì tưởng được, vì nó có <code>ls</code>, <code>grep</code>, <code>curl</code>, và các lệnh ấy gõ y như trên Linux. Lệnh <code>which ls</code> in ra tệp chương trình sẽ chạy khi bạn gõ <code>ls</code>, và ở Hình 1 nó ra cùng một path ở cả hai cửa sổ.</p>
+<p>Thế Git Bash có lấy được dòng ấy không? Nhìn qua thì tưởng được, vì nó có <code>ls</code>, <code>grep</code>, <code>curl</code>, và các lệnh ấy gõ y như trên Linux. Lệnh <code>which ls</code> in ra file chương trình sẽ chạy khi bạn gõ <code>ls</code>, và ở Hình 1 nó ra cùng một path ở cả hai cửa sổ.</p>
 
-<p>Cùng là <code>/usr/bin/ls</code>, vậy hai tệp ấy có phải một không? Muốn biết thì phải hiểu path trên Linux bắt đầu từ đâu. Trên
+<p>Cùng là <code>/usr/bin/ls</code>, vậy hai file ấy có phải một không? Muốn biết thì phải hiểu path trên Linux bắt đầu từ đâu. Trên
 Linux, mọi path đi ra từ một thư mục gốc tên là <code>/</code>, giống ổ <code>C:\</code> bên Windows, chỉ khác là Linux chỉ có một
 gốc ấy, không có ổ C, ổ D.</p>
 
-<p>Git Bash lấy thư mục cài Git trên ổ C làm cái gốc <code>/</code> ấy, nên <code>/usr/bin/ls</code> bên Git Bash là một tệp
-chương trình Windows nằm trong thư mục cài Git. Còn <code>/usr/bin/ls</code> bên Ubuntu là một tệp chương trình Linux, nằm trong
-chỗ lưu tệp riêng của Ubuntu chứ không nằm trong thư mục cài Git. Vậy hai tệp ấy không phải một, chỉ trùng path.</p>
+<p>Git Bash lấy thư mục cài Git trên ổ C làm cái gốc <code>/</code> ấy, nên <code>/usr/bin/ls</code> bên Git Bash là một file
+chương trình Windows nằm trong thư mục cài Git. Còn <code>/usr/bin/ls</code> bên Ubuntu là một file chương trình Linux, nằm trong
+chỗ lưu file riêng của Ubuntu chứ không nằm trong thư mục cài Git. Vậy hai file ấy không phải một, chỉ trùng path.</p>
 
 <p>Mỗi lệnh trong Git Bash là một chương trình Windows mang tên lệnh Linux: gõ thì giống, nhưng chạy trên kernel Windows. Nên Git
 Bash không lấy được dòng <code>Killed process</code>, và muốn tập làm việc với server Linux thì phải có kernel Linux.</p>
 
-<p>Server Linux rẻ hơn server Windows cùng cấu hình, một phần vì Linux không mất tiền bản quyền cho từng máy. Thứ người ta cài lên server
-ấy không chỉ có kernel Linux, vì kernel một mình chưa có lệnh nào để gõ. Thứ người ta cài là kernel Linux đóng gói cùng một bộ
+<p>Thứ người ta cài lên server Linux không chỉ có kernel Linux, vì kernel một mình chưa có lệnh nào để gõ. Thứ người ta cài là kernel Linux đóng gói cùng một bộ
 chương trình và một cách cài phần mềm riêng, và cả bộ ấy gọi là Linux distribution, viết tắt là distro. Ubuntu là một distro hay
 gặp trên server, và lab của khoá dùng nó.</p>
 </div>
@@ -89,7 +88,7 @@ C:\Program Files\Git\usr\bin\ls.exe
 $ cygpath -w /
 C:\Program Files\Git\</code></pre>
 <p><code>cygpath -w</code> có sẵn trong Git Bash, đổi một path kiểu Linux ra path Windows thật. Gốc <code>/</code> của Git Bash là
-thư mục cài Git, còn <code>ls</code> là tệp <code>ls.exe</code> trong đó, một chương trình Windows. Output của máy mình ngày
+thư mục cài Git. Lệnh <code>ls</code> là file <code>ls.exe</code> trong thư mục ấy, một chương trình Windows. Output của máy mình ngày
 14/11/2026.</p>
 </aside>
 </div>
@@ -109,19 +108,21 @@ Muốn chạy thêm kernel Linux thì cách thường dùng là tách một ph�
 
 <p>Phần mềm tách phần cứng ra cho VM gọi là hypervisor. Ảnh 1 vẽ hai cách đặt hypervisor trên một cái máy.</p>
 
-<p>WSL2, viết tắt của Windows Subsystem for Linux bản 2, chạy kernel Linux trong một VM dựng bằng hypervisor có sẵn của Windows. Hypervisor ấy nằm trong một tính năng của Windows tên là Virtual Machine Platform, có cả trên bản Home. Bật tính năng ấy lên thì Windows dùng cách bên trái của Ảnh 1, tức hypervisor nạp trước, rồi kernel Windows chạy trên hypervisor. Kernel Linux trong VM của WSL2 là bản Microsoft biên dịch từ mã nguồn Linux, và Ubuntu chạy trên kernel đó. Bạn không phải tự tạo VM hay chia RAM; WSL2 tự bật VM khi bạn mở Ubuntu
+<p>WSL2, viết tắt của Windows Subsystem for Linux version 2, chạy kernel Linux trong một VM dựng bằng hypervisor có sẵn của Windows. Kernel Linux trong VM của WSL2 là bản Microsoft biên dịch từ mã nguồn Linux, và Ubuntu chạy trên kernel đó. Bạn không phải tự tạo VM hay chia RAM; WSL2 tự bật VM khi bạn mở Ubuntu
 và tự tắt khi không ai dùng.</p>
+
+<p>Hypervisor mà WSL2 dùng nằm trong một tính năng của Windows tên là Virtual Machine Platform, có cả trên bản Home. Bật tính năng ấy lên thì Windows dùng cách bên trái của Ảnh 1, tức hypervisor nạp trước, rồi kernel Windows chạy trên hypervisor.</p>
 </div>
 <figure class="fig photo aside">
-  <a class="img-src" href="https://commons.wikimedia.org/wiki/File:Hyperviseur.svg" data-credit="Ảnh: Scsami · Wikimedia Commons · CC0, đã chuyển đen trắng" aria-label="Nguồn ảnh: Scsami · Wikimedia Commons · CC0"><img src="img/hypervisor-types.webp" width="1600" height="967" loading="lazy" alt="Sơ đồ hai cột. Cột trái: phần cứng, trên đó là hypervisor, trên đó là nhiều hệ điều hành. Cột phải: phần cứng, trên đó là hệ điều hành chủ, trên đó là hypervisor, trên đó là các hệ điều hành khách."></a>
+  <a class="img-src" href="https://commons.wikimedia.org/wiki/File:Hyperviseur.svg" data-credit="Ảnh: Scsami · Wikimedia Commons · CC0, đã chuyển hai tông" aria-label="Nguồn ảnh: Scsami · Wikimedia Commons · CC0"><img src="img/hypervisor-types.webp" width="1600" height="967" loading="lazy" alt="Sơ đồ hai cột. Cột trái: phần cứng, trên đó là hypervisor, trên đó là nhiều hệ điều hành. Cột phải: phần cứng, trên đó là hệ điều hành chủ, trên đó là hypervisor, trên đó là các hệ điều hành khách."></a>
   <figcaption><b>Ảnh 1</b> Sơ đồ trên Wikimedia Commons vẽ hai cách đặt hypervisor. Bên trái (TYPE 1), hypervisor nằm ngay trên
   phần cứng và mọi hệ điều hành đều chạy trên nó. Bên phải (TYPE 2), hypervisor là một chương trình chạy trong một hệ điều hành có
-  sẵn. WSL2 dùng kiểu bên trái.</figcaption>
+  sẵn. WSL2 dùng cách bên trái.</figcaption>
 </figure>
 </div>
 
 <div class="prose">
-<p>Vậy trên laptop có hai kernel chạy cạnh nhau, cùng dùng CPU và RAM của một cái máy qua hypervisor. VM của WSL2 chỉ được dùng RAM tới một mức trần, và thường chỉ xin thêm RAM của laptop khi Linux cần. Nên lúc Ubuntu rảnh, VM thường không chiếm hết mức trần, phần RAM nó chưa xin thì Windows vẫn dùng được. Hình 2 cho bạn gõ cùng một lệnh vào Git Bash và Ubuntu rồi xem lệnh đi xuống tới kernel nào. Lệnh <code>free -h</code> trong hình cho thấy mức trần RAM ấy.</p>
+<p>Vậy trên laptop có hai kernel chạy cạnh nhau, cùng dùng CPU và RAM của một cái máy qua hypervisor. Khác với cái máy giả tách sẵn một phần RAM kể ở trên, VM của WSL2 chỉ được dùng RAM tới một mức trần, và thường chỉ xin thêm RAM của laptop khi Linux cần. Nên lúc Ubuntu rảnh, VM thường không chiếm hết mức trần, phần RAM nó chưa xin thì Windows vẫn dùng được. Hình 2 cho bạn gõ cùng một lệnh vào Git Bash và Ubuntu rồi xem lệnh đi xuống tới kernel nào. Lệnh <code>free -h</code> trong hình cho thấy Ubuntu nhận được bao nhiêu RAM, gần bằng mức trần ấy.</p>
 </div>
 
 <figure class="fig dual">
@@ -133,7 +134,10 @@ và tự tắt khi không ai dùng.</p>
   </div>
   <div class="dual-cols">
     <div class="side" data-side="win">
-      <pre class="side-screen" aria-live="polite" data-nocopy><code><span class="sd-cmd">$ </span><span class="sd-out">chọn một lệnh ở trên</span></code></pre>
+      <pre class="side-screen" aria-live="polite" data-nocopy><code><span class="cmd">$ uname -r</span>
+<span class="out">3.4.10-bc1f6498.x86_64</span>
+<span class="cmd">$ free -h</span>
+<span class="out">bash: free: command not found</span></code></pre>
       <ol class="side-stack" aria-hidden="true">
         <li data-ly="shell"><b>Git Bash</b><span>các chương trình Windows, trong đó có chương trình đọc lệnh bạn gõ</span></li>
         <li data-ly="kernel"><b>kernel Windows</b><span>chạy lệnh thành process Windows</span></li>
@@ -142,7 +146,12 @@ và tự tắt khi không ai dùng.</p>
       </ol>
     </div>
     <div class="side" data-side="linux">
-      <pre class="side-screen" aria-live="polite" data-nocopy><code><span class="sd-cmd">$ </span><span class="sd-out">chọn một lệnh ở trên</span></code></pre>
+      <pre class="side-screen" aria-live="polite" data-nocopy><code><span class="cmd">$ uname -r</span>
+<span class="out">6.18.33.2-microsoft-standard-WSL2</span>
+<span class="cmd">$ free -h</span>
+<span class="out">               total        used        free      shared  buff/cache   available
+Mem:           7.4Gi       738Mi       5.6Gi       3.5Mi       1.2Gi       6.7Gi
+Swap:          2.0Gi          0B       2.0Gi</span></code></pre>
       <ol class="side-stack" aria-hidden="true">
         <li data-ly="shell"><b>Ubuntu</b><span>các chương trình Linux, trong đó có chương trình đọc lệnh bạn gõ</span></li>
         <li data-ly="kernel"><b>kernel Linux 6.18</b><span>chạy lệnh thành process Linux</span></li>
@@ -157,17 +166,18 @@ và tự tắt khi không ai dùng.</p>
 
 <div class="prose-row">
 <div class="prose">
-<p>Lệnh <code>free</code> in tổng RAM, RAM đã dùng và RAM còn trống; thêm option <code>-h</code> thì số được đổi ra đơn vị dễ đọc. <code>Gi</code> và <code>Mi</code> trong output gần bằng GB và MB. Bấm <code>free -h</code> ở Hình 2 thì Git Bash báo không có lệnh ấy, vì bộ cài Git Bash không mang theo chương trình <code>free</code>. Bên Ubuntu, dòng <code>Mem</code> ghi tổng 7,4 GB, gần bằng mức trần RAM của VM. Mức trần này mặc định là một nửa RAM của laptop, khoảng 7,6 GB trên máy mình; số <code>free</code> in ra thấp hơn một chút vì kernel giữ riêng một phần cho chính nó lúc khởi động. Máy bạn có bao nhiêu RAM thì Ubuntu thấy khoảng một nửa số đó.</p>
-<p>RAM thì mỗi kernel quản lý phần của mình, nhưng Ubuntu và Windows vẫn mở được tệp của nhau. Trong Ubuntu, ổ C của Windows hiện
-ra ở thư mục <code>/mnt/c</code>; trong Windows, tệp của Ubuntu hiện ra ở mục Linux của File Explorer.</p>
+<p>Lệnh <code>free</code> in tổng RAM, RAM đã dùng và RAM còn trống; thêm option <code>-h</code> thì số được đổi ra đơn vị dễ đọc. <code>Gi</code> và <code>Mi</code> trong output gần bằng GB và MB. Bấm <code>free -h</code> ở Hình 2 thì Git Bash báo không có lệnh ấy, vì bộ cài Git Bash không mang theo chương trình <code>free</code>.</p>
+<p>Bên Ubuntu, dòng <code>Mem</code> ghi tổng 7,4 GB, gần bằng mức trần RAM của VM. Mức trần này mặc định là một nửa RAM của laptop, khoảng 7,6 GB trên máy mình; số <code>free</code> in ra thấp hơn một chút vì kernel giữ riêng một phần cho chính nó lúc khởi động. Máy bạn có bao nhiêu RAM thì Ubuntu thấy khoảng một nửa số đó.</p>
+<p>RAM thì mỗi kernel quản lý phần của mình, nhưng Ubuntu và Windows vẫn mở được file của nhau. Trong Ubuntu, ổ C của Windows hiện
+ra ở thư mục <code>/mnt/c</code>; trong Windows, file của Ubuntu hiện ra ở mục Linux của File Explorer.</p>
 </div>
 <aside class="rail-note">
-<p class="rn-head">Hai bên mở tệp của nhau ở đâu</p>
+<p class="rn-head">Hai bên mở file của nhau ở đâu</p>
 <dl class="rn-map">
   <dt>trong Ubuntu, ổ C của Windows</dt><dd><code>/mnt/c</code></dd>
-  <dt>trong File Explorer, home của Ubuntu</dt><dd><code>\\wsl.localhost\Ubuntu\home\&lt;tên user&gt;</code></dd>
+  <dt>trong File Explorer, thư mục của user Ubuntu</dt><dd><code>\\wsl.localhost\Ubuntu\home\&lt;tên user&gt;</code></dd>
 </dl>
-<p>Bước 7 dùng path <code>/mnt/c</code> để chép tệp jar từ Windows sang Ubuntu.</p>
+<p>Bước 7 dùng path <code>/mnt/c</code> để chép file jar từ Windows sang Ubuntu.</p>
 </aside>
 </div>
 
@@ -178,10 +188,15 @@ ra ở thư mục <code>/mnt/c</code>; trong Windows, tệp của Ubuntu hiện 
 
 <div class="prose">
 <h2 id="install-ubuntu">Cài Ubuntu trên WSL2</h2>
-<p>Giờ tới lượt bạn cài WSL2 và Ubuntu trên laptop. Máy đã có Ubuntu chạy trên WSL2 thì bỏ qua bước 1, sang bước 2 kiểm tra nó chạy bằng WSL2. Các bước chạy trên Windows 11; Windows 10 từ bản 2004 (build 19041) trở lên cũng có lệnh <code>wsl --install</code>.</p>
+<p>Giờ tới lượt bạn cài WSL2 và Ubuntu trên laptop. Máy đã cài Ubuntu bằng WSL thì bỏ qua bước 1, sang bước 2 xem nó có chạy bằng WSL2 không. Các bước chạy trên Windows 11; Windows 10 từ version 2004 (build 19041) trở lên cũng có lệnh <code>wsl --install</code>.</p>
 <p>Nhãn của mỗi bước cho biết gõ vào cửa sổ nào: <code>PS&gt;</code> là PowerShell của Windows, <code>$</code> là cửa sổ Ubuntu.
 Trong khối lệnh cũng vậy, dòng mở đầu bằng <code>PS&gt;</code> hay <code>$</code> là lệnh bạn gõ. Bạn gõ phần đứng sau dấu ấy,
 không gõ chính dấu ấy, rồi bấm Enter; các dòng còn lại là output máy in ra.</p>
+<p>Trên màn hình thật, chỗ chờ bạn gõ dài hơn hai dấu ấy. PowerShell hiện thêm thư mục đang đứng, kiểu
+<code>PS C:\Users\&lt;tên bạn&gt;&gt;</code>, còn Ubuntu hiện kiểu <code>&lt;tên user&gt;@&lt;tên máy&gt;:~$</code>. Trong bài, mình rút cả hai lại
+còn <code>PS&gt;</code> và <code>$</code>.</p>
+<p>Output trong các khối từ đây tới cuối bài chạy ngày 14/11/2026 trên laptop của mình: Windows 11 build 26300, WSL 2.7.13.0,
+Ubuntu 26.04.1 LTS. Dòng <code>...</code> trong khối là chỗ mình cắt bớt output.</p>
 
 <h3 class="step-h" id="lab-1"><span data-shell="ps">bước 1</span> Chạy lệnh cài</h3>
 <aside class="rail-note done-note"><p><b>xong khi</b> cửa sổ Ubuntu tự mở và hỏi tên user, mật khẩu.</p><p><b>chưa được thì</b> nếu bộ cài đòi khởi động lại, khởi động lại Windows rồi mở Ubuntu bằng phím Windows.</p></aside>
@@ -192,11 +207,12 @@ của lần cài.</p>
 <pre class="band"><code>PS&gt; wsl --install -d Ubuntu</code></pre>
 <div class="prose">
 <p>Cài xong, cửa sổ Ubuntu tự mở và hỏi tên user, mật khẩu cho máy Linux này. Hai thứ ấy không cần giống tài khoản Windows, nhưng nhớ mật
-khẩu, vì bước 5 cần nó.</p>
+khẩu, vì bước 5 cần nó. Tuỳ version Ubuntu, lúc gõ mật khẩu màn hình có thể không hiện gì hoặc chỉ hiện dấu sao; bạn cứ gõ hết
+rồi bấm Enter.</p>
 
 <h3 class="step-h" id="lab-2"><span data-shell="ps">bước 2</span> Kiểm tra Ubuntu chạy bằng WSL2</h3>
-<aside class="rail-note done-note"><p><b>xong khi</b> cột <code>VERSION</code> của dòng Ubuntu là 2.</p><p><b>chưa được thì</b> nếu ra 1, chuyển sang bản 2 bằng <code>wsl --set-version Ubuntu 2</code> trong PowerShell.</p></aside>
-<p>Trong PowerShell (bỏ qua bước 1 thì mở PowerShell bình thường, không cần quyền quản trị), chạy hai lệnh dưới. Option <code>-l</code> liệt kê các distro đã cài. Option <code>-v</code> in thêm trạng thái của mỗi distro, và cho biết nó chạy bằng WSL1 hay WSL2; WSL1 là version cũ, không có VM. Lệnh <code>wsl --version</code> in version của phần mềm WSL và của kernel Linux đang cài.</p>
+<aside class="rail-note done-note"><p><b>xong khi</b> cột <code>VERSION</code> của dòng Ubuntu là 2.</p><p><b>chưa được thì</b> nếu ra 1, chuyển sang version 2 bằng <code>wsl --set-version Ubuntu 2</code> trong PowerShell.</p></aside>
+<p>Trong PowerShell (bỏ qua bước 1 thì mở PowerShell bình thường, không cần quyền quản trị), chạy hai lệnh dưới. Option <code>-l</code> liệt kê các distro đã cài. Option <code>-v</code> in thêm trạng thái của mỗi distro, và cho biết nó chạy bằng WSL1 hay WSL2. Lệnh <code>wsl --version</code> in version của phần mềm WSL và của kernel Linux đang cài.</p>
 </div>
 <pre class="band"><code>PS&gt; wsl -l -v
   NAME              STATE           VERSION
@@ -210,7 +226,7 @@ Kernel version: 6.18.33.2-2
 <div class="prose">
 <p>Cột <code>VERSION</code> của dòng Ubuntu phải là 2. Ra 1 nghĩa là Ubuntu đang chạy bằng WSL1, không có VM, cũng không có kernel Linux thật.</p>
 
-<p>Dòng <code>docker-desktop</code> chỉ có khi máy đã cài Docker Desktop, nên máy bạn không có dòng này cũng không sao. Dấu <code>*</code> ở đầu dòng Ubuntu đánh dấu distro sẽ mở ra khi bạn gõ <code>wsl</code> không kèm tên. <code>Stopped</code> nghĩa là distro đang không chạy. Lúc mình chạy lệnh, không ai mở hai distro ấy, nên VM của WSL2 cũng đang tắt. Cửa sổ Ubuntu từ bước 1 còn mở thì dòng Ubuntu ghi <code>Running</code>, nghĩa là VM đang chạy.</p>
+<p>Dòng <code>docker-desktop</code> chỉ có khi máy đã cài Docker Desktop, nên máy bạn không có dòng này cũng không sao. Dấu <code>*</code> ở đầu dòng thì bạn cứ đọc lướt. <code>Stopped</code> nghĩa là distro đang không chạy. Lúc mình chạy lệnh, không ai mở hai distro ấy, nên VM của WSL2 cũng đang tắt. Cửa sổ Ubuntu từ bước 1 còn mở thì dòng Ubuntu ghi <code>Running</code>, nghĩa là VM đang chạy.</p>
 </div>
 
 <div class="prose-row">
@@ -221,8 +237,8 @@ trong đó chạy trên kernel Linux của VM. Gõ <code>uname -r</code> để x
 
 <pre class="band"><code>$ uname -r
 6.18.33.2-microsoft-standard-WSL2</code></pre>
-<p>Chữ <code>microsoft-standard-WSL2</code> cho biết đây là kernel Linux do Microsoft biên dịch cho WSL2, trùng số 6.18.33.2 với dòng
-<code>Kernel version</code> của <code>wsl --version</code> ở bước 2. Gõ cùng lệnh ấy trong Git Bash thì ra
+<p>Output có chữ <code>microsoft-standard-WSL2</code> là bước này xong. Chữ ấy cho biết đây là kernel Linux do Microsoft biên dịch
+cho WSL2. Số 6.18.33.2 trùng với dòng <code>Kernel version</code> mà <code>wsl --version</code> in ở bước 2. Gõ cùng lệnh ấy trong Git Bash thì ra
 <code>3.4.10-bc1f6498.x86_64</code>, như Hình 2. Con số đó là version của library mà các chương trình Git Bash gọi tới để chạy
 được trên Windows, còn kernel chạy các lệnh của Git Bash là kernel Windows.</p>
 </div>
@@ -243,23 +259,20 @@ trong đó chạy trên kernel Linux của VM. Gõ <code>uname -r</code> để x
 
 <p>Cửa sổ Ubuntu bạn vừa mở chỉ nhận phím bạn gõ rồi hiện chữ ra. Đọc dòng bạn gõ, hiểu nó, chạy lệnh tương ứng là việc của một chương trình khác, chạy trên Ubuntu và nối vào cửa sổ ấy. Chương trình ấy gọi là <strong>shell</strong>.</p>
 
-<p>Còn cái cửa sổ thì gọi là terminal, tên lấy từ những chiếc máy có màn hình và bàn phím nối vào máy tính lớn ngày trước, như ở
-Ảnh 3. Trong bài, mình gọi gọn nó là cửa sổ.</p>
-
-
-
 <p>Shell có sẵn trên Ubuntu tên là bash, cũng là shell chạy trong Git Bash, nên dòng <code>bash: free: command not found</code> ở Hình 2 là bash báo.</p>
 
-<p>Mỗi khi bash chờ bạn gõ, nó in ra chuỗi <code>user@host:~$</code>, gọi là prompt; trước
-<code>@</code> là tên user, giữa <code>@</code> và dấu <code>:</code> là tên máy. Trong bài, mình rút prompt lại chỉ còn dấu
-<code>$</code>, và đổi tên user, tên máy thật trong output thành <code>user</code> và <code>host</code>.</p>
+<p>Mỗi khi bash chờ bạn gõ, nó in ra một chuỗi gọi là prompt, kiểu <code>user@host:~$</code>. Phần trước dấu @ là tên user,
+phần sau nó, tới dấu hai chấm, là tên máy. Đầu lab, mình đã rút prompt lại chỉ còn dấu <code>$</code>; còn trong output, tên user
+và tên máy thật được đổi thành user và host.</p>
 
-<p>Dấu <code>~</code> trong prompt ấy là home directory, thư mục riêng của mỗi user, giống <code>C:\Users\&lt;tên bạn&gt;</code> trên Windows. Mở Ubuntu ra thì bash đứng ở home directory, và lệnh <code>pwd</code> in ra thư mục bash đang đứng.</p>
+<p>Dấu <code>~</code> trong prompt ấy là home directory, thư mục riêng của mỗi user, giống <code>C:\Users\&lt;tên bạn&gt;</code> trên Windows.</p>
+
+<p>Lệnh <code>pwd</code> in ra thư mục bash đang đứng, và mở Ubuntu ra thì bash đứng ở home directory.</p>
 </div>
 <figure class="fig photo aside small-photo">
-  <a class="img-src" href="https://commons.wikimedia.org/wiki/File:DEC_VT100_terminal.jpg" data-credit="Ảnh: Jason Scott · Wikimedia Commons · CC BY 2.0, đã tách nền và chuyển đen trắng" aria-label="Nguồn ảnh: Jason Scott · Wikimedia Commons · CC BY 2.0"><img src="img/vt100.webp" width="800" height="800" loading="lazy" alt="Một chiếc terminal VT100: màn hình hộp to, bàn phím rời phía trước."></a>
-  <figcaption><b>Ảnh 3</b> Terminal DEC VT100 (1978). Nó chỉ có màn hình và bàn phím, mọi lệnh chạy ở chiếc máy tính mà nó nối
-  vào.</figcaption>
+  <a class="img-src" href="https://commons.wikimedia.org/wiki/File:DEC_VT100_terminal.jpg" data-credit="Ảnh: Jason Scott · Wikimedia Commons · CC BY 2.0, đã tách nền và chuyển hai tông" aria-label="Nguồn ảnh: Jason Scott · Wikimedia Commons · CC BY 2.0"><img src="img/vt100.webp" width="800" height="800" loading="lazy" alt="Một chiếc terminal VT100: màn hình hộp to, bàn phím rời phía trước."></a>
+  <figcaption><b>Ảnh 3</b> Terminal DEC VT100, loại máy ngày trước nối vào máy tính lớn. Nó chỉ có màn hình và bàn phím, mọi lệnh
+  chạy ở chiếc máy tính mà nó nối vào. Cửa sổ Ubuntu cũng chỉ nhận phím và hiện chữ như thế, còn lệnh do shell chạy.</figcaption>
 </figure>
 </div>
 <pre class="band"><code>$ pwd
@@ -277,7 +290,7 @@ này; option <code>-o</code> chỉ chọn cột để in, không đổi danh sá
    2341    1966 ps</code></pre>
 <div class="prose">
 <p>Dưới dòng tên cột là hai dòng, mỗi dòng một process. Cột PPID là PID của process đã sinh ra process ở dòng đó. Dòng <code>ps</code> có PPID 1966, trùng PID của bash, nghĩa là bash đã nhờ
-kernel tạo ra process <code>ps</code>. Hình 3 kể lại từng bước, từ lúc bạn bấm Enter tới lúc prompt hiện lại.</p>
+kernel tạo ra process <code>ps</code>. Còn PPID 1965 của bash là process đã mở bash cho cửa sổ này, bài chưa cần tới nó. Hình 3 kể lại từng bước, từ lúc bạn bấm Enter tới lúc prompt hiện lại.</p>
 </div>
 
 <figure class="fig">
@@ -286,7 +299,7 @@ kernel tạo ra process <code>ps</code>. Hình 3 kể lại từng bước, từ
   <ol class="loop-steps">
     <li data-step="read"><b>bash đọc dòng</b><span>tách ra tên lệnh <code>ps</code> và các option</span></li>
     <li data-step="find"><b>bash tìm chương trình</b><span>lục lần lượt các thư mục chứa chương trình, thấy <code>/usr/bin/ps</code></span></li>
-    <li data-step="spawn"><b>kernel tạo process</b><span>bash xin kernel tạo process mới, PID 2341, PPID 1966</span></li>
+    <li data-step="spawn"><b>kernel tạo process</b><span>bash nhờ kernel tạo process mới, PID 2341, PPID 1966</span></li>
     <li data-step="run"><b>ps chạy và in</b><span>process <code>ps</code> hỏi kernel danh sách process rồi in ra</span></li>
     <li data-step="exit"><b>ps thoát</b><span>kernel lấy lại RAM của nó, báo exit code cho bash</span></li>
     <li data-step="prompt"><b>bash hiện prompt</b><span>chờ dòng tiếp theo</span></li>
@@ -297,14 +310,15 @@ process chạy xong, rồi quay về chờ dòng tiếp theo. Hai ô có vạch 
 </figure>
 
 <div class="prose">
-<p>Bước tìm chương trình dựa vào PATH, một danh sách thư mục mà bash lục lần lượt để tìm tệp mang tên lệnh. Lệnh <code>which</code>
-cho biết bash sẽ tìm thấy tệp nào.</p>
+<p>Bước tìm chương trình dựa vào PATH, một danh sách thư mục mà bash lục lần lượt để tìm file mang tên lệnh. Lệnh <code>which</code>
+cho biết bash sẽ tìm thấy file nào.</p>
 
-<p>Nhưng không phải lệnh nào bash cũng đi tìm trong PATH: có lệnh không nằm trong tệp nào mà có sẵn trong bash, như <code>cd</code>, lệnh đổi thư
+<p>Nhưng không phải lệnh nào bash cũng đi tìm trong PATH: có lệnh không nằm trong file nào mà có sẵn trong bash, như <code>cd</code>, lệnh đổi thư
 mục. Vì sao <code>cd</code> phải có sẵn trong bash? Vì mỗi process có một thư mục đang đứng của riêng nó. Nếu <code>cd</code> là
 một chương trình riêng thì bash phải tạo process mới cho nó; process ấy đổi thư mục của chính nó rồi thoát, còn bash vẫn đứng
-nguyên chỗ cũ. Lệnh có sẵn như thế gọi là builtin, và lệnh <code>type</code> cho biết một lệnh là tệp hay là builtin. Gõ hai lệnh
-dưới vào cửa sổ Ubuntu để thử.</p>
+nguyên chỗ cũ. Lệnh có sẵn trong bash như thế gọi là builtin.</p>
+
+<p>Lệnh <code>type</code> cho biết một lệnh là file hay là builtin. Gõ hai lệnh dưới vào cửa sổ Ubuntu để thử.</p>
 </div>
 <pre class="band"><code>$ which ls
 /usr/bin/ls
@@ -314,8 +328,8 @@ cd is a shell builtin</code></pre>
 <div class="prose">
 <h3 class="step-h" id="lab-4"><span>bước 4</span> Xem cây thư mục</h3>
 <aside class="rail-note done-note"><p><b>xong khi</b> <code>ls /mnt</code> có chữ <code>c</code>.</p><p><b>chưa được thì</b> nếu không có, chạy <code>wsl --shutdown</code> trong PowerShell rồi mở lại Ubuntu.</p></aside>
-<p>Gõ hai lệnh dưới vào cửa sổ Ubuntu. Thư mục <code>/</code> là gốc của cây thư mục, và <code>ls /</code> in những gì nằm ở gốc ấy. Trong đó có <code>home</code>, nơi chứa home directory <code>/home/user</code> mà <code>pwd</code> in ra lúc nãy. Các thư mục còn lại trong khối dưới thì bạn cứ đọc lướt. Còn <code>ls /mnt</code> in các ổ Windows mà WSL2 gắn vào thư mục <code>/mnt</code>.
-Ở dòng cuối của khối dưới, <code>c</code> là ổ C, <code>x</code> là ổ X trên máy mình; máy bạn có ổ nào thì thấy chữ cái của ổ ấy. Hai mục <code>wsl</code>, <code>wslg</code> là thư mục WSL2 tự tạo, không phải ổ đĩa, nên bạn cứ bỏ qua. Không thấy <code>c</code> thì WSL2 chưa gắn ổ C vào, và tắt hẳn VM rồi mở lại Ubuntu thì nó gắn lại.</p>
+<p>Gõ hai lệnh dưới vào cửa sổ Ubuntu. Thư mục <code>/</code> là gốc của cây thư mục, và <code>ls /</code> in những gì nằm ở gốc ấy. Trong đó có thư mục <code>home</code>, nơi chứa home directory <code>/home/user</code> mà bạn đã thấy lúc nãy. Các thư mục còn lại trong khối dưới thì bạn cứ đọc lướt. Còn <code>ls /mnt</code> in các ổ Windows mà WSL2 gắn vào thư mục <code>/mnt</code>.
+Ở dòng cuối của khối dưới, <code>c</code> là ổ C, <code>x</code> là ổ X trên máy mình; máy bạn có ổ nào thì thấy chữ cái của ổ ấy. Hai mục <code>wsl</code>, <code>wslg</code> là thư mục WSL2 tự tạo, không phải ổ đĩa. Không thấy <code>c</code> thì WSL2 chưa gắn ổ C vào; chạy <code>wsl --shutdown</code> trong PowerShell để tắt hẳn VM, rồi mở lại Ubuntu thì nó gắn lại.</p>
 </div>
 <pre class="band"><code>$ ls /
 bin   dev  home  lib    lost+found  mnt  proc  run   snap  sys  usr
@@ -333,39 +347,37 @@ c  wsl  wslg  x</code></pre>
 <div class="prose">
 <h2 id="java-on-linux">Chạy app mẫu trên Linux</h2>
 
-<p>Ở Bài 03, app mẫu chạy trên Windows; giờ thử chạy chính tệp jar ấy trên Linux. Muốn vậy thì cần Java, mà Ubuntu mới cài chưa có Java. Phần mềm cho Ubuntu đóng thành các tệp gọi là package, và một phần mềm lớn như Java có thể chia thành nhiều package. Tải các package ấy từ server của Ubuntu về rồi cài là việc của <code>apt</code>, một chương trình có sẵn trên Ubuntu.</p>
+<p>Ở Bài 03, app mẫu chạy trên Windows; giờ thử chạy chính file jar ấy trên Linux. Muốn vậy thì cần Java, mà Ubuntu mới cài chưa có Java. Phần mềm cho Ubuntu đóng thành các file gọi là package, và một phần mềm lớn như Java có thể chia thành nhiều package.</p>
 
-<p>Cài phần mềm cho cả máy thì <code>apt</code> cần quyền của root, tức user có mọi quyền trên máy. Chữ <code>sudo</code> đứng trước lệnh cài là lời
-báo chạy lệnh ấy bằng quyền root, và máy hỏi mật khẩu bạn đặt lúc cài Ubuntu.</p>
+<p>Tải các package ấy từ server của Ubuntu về rồi cài là việc của <code>apt</code>, một chương trình có sẵn trên Ubuntu.</p>
+
+<p>Cài phần mềm cho cả máy thì <code>apt</code> cần quyền của root, tức user có mọi quyền trên máy. Gõ <code>sudo</code> trước lệnh cài thì lệnh ấy
+chạy bằng quyền root, và máy hỏi mật khẩu bạn đặt lúc cài Ubuntu.</p>
 
 <h3 class="step-h" id="lab-5"><span>bước 5</span> Cập nhật danh sách package rồi cài Java</h3>
-<p>Lúc chạy <code>apt install</code>, apt không hỏi server bản mới nhất là bản nào. Nó đọc một danh sách package lưu sẵn trên máy, tải
-về từ lần cập nhật trước, nên trước khi cài thì chạy <code>apt update</code> để tải danh sách mới về. Gói cần cài là
+<p>Lúc chạy <code>apt install</code>, apt không hỏi server version mới nhất là version nào. Nó đọc một danh sách package lưu sẵn trên máy, tải
+về từ lần cập nhật trước, nên trước khi cài thì chạy <code>apt update</code> để tải danh sách mới về. Package cần cài là
 <code>openjdk-25-jre-headless</code>, bản Java chỉ để chạy chương trình, không có <code>javac</code> và không có phần vẽ cửa sổ, nên
-hợp với server không có màn hình. Dòng cần đọc là dòng <code>Setting up</code>, nơi apt báo đã cài bản nào.</p>
-<p>Gõ lần lượt hai lệnh dưới vào cửa sổ Ubuntu. Lệnh đầu có <code>sudo</code> nên Ubuntu hỏi mật khẩu bạn đặt ở bước 1. Tuỳ bản
-Ubuntu, lúc gõ mật khẩu màn hình có thể không hiện gì hoặc chỉ hiện dấu sao; bạn cứ gõ hết rồi bấm Enter. Lệnh thứ hai hỏi
-<code>Do you want to continue? [Y/n]</code> thì gõ <code>y</code> rồi bấm Enter.</p>
+hợp với server không có màn hình. Dòng cần đọc là dòng <code>Setting up</code>, nơi apt báo đã cài version nào.</p>
+<p>Gõ lần lượt hai lệnh dưới vào cửa sổ Ubuntu. Lệnh đầu có <code>sudo</code> nên Ubuntu hỏi mật khẩu bạn đặt ở bước 1. Tới lúc lệnh thứ hai hỏi
+<code>Do you want to continue? [Y/n]</code>, bạn gõ <code>y</code> rồi bấm Enter.</p>
 </div>
 <figure class="fig photo aside small-photo">
-  <a class="img-src" href="https://xkcd.com/149/" data-credit="Truyện: Randall Munroe · xkcd 149 · CC BY-NC 2.5, đã chuyển đen trắng" aria-label="Nguồn truyện: Randall Munroe, xkcd 149"><img src="img/xkcd-sandwich.webp" width="1080" height="897" loading="lazy" alt="Truyện tranh: một người bảo người kia làm cho mình cái bánh sandwich và bị từ chối; khi nói sudo make me a sandwich thì người kia đồng ý."></a>
+  <a class="img-src" href="https://xkcd.com/149/" data-credit="Truyện: Randall Munroe · xkcd 149 · CC BY-NC 2.5, đã chuyển hai tông" aria-label="Nguồn truyện: Randall Munroe, xkcd 149"><img src="img/xkcd-sandwich.webp" width="1080" height="897" loading="lazy" alt="Truyện tranh: một người bảo người kia làm cho mình cái bánh sandwich và bị từ chối; khi nói sudo make me a sandwich thì người kia đồng ý."></a>
   <figcaption><b>Ảnh 4</b> xkcd 149, <em>Sandwich</em>. “Làm cho tôi cái bánh” thì bị từ chối, “sudo làm cho tôi cái bánh” thì được
   làm ngay. Truyện bỏ qua một chỗ: trên Linux, sudo chỉ chạy được khi user của bạn được phép dùng nó, và nó hỏi mật khẩu trước khi cho lệnh chạy bằng quyền của root.</figcaption>
 </figure>
 </div>
 <pre class="band"><code>$ sudo apt update
+...
 $ sudo apt install openjdk-25-jre-headless
 ...
 Setting up openjdk-25-jre-headless:amd64 (25.0.5.0.3+1-1~26.04.1) ...</code></pre>
 <div class="prose">
-<p>Trên máy mình, Ubuntu đã cài từ lâu, và lần đầu mình chạy thẳng <code>apt install</code> mà chưa chạy <code>apt update</code>. Lệnh <code>apt</code> báo lỗi 404, nghĩa là nó đi tải một bản Java mà server của Ubuntu không còn giữ. Danh sách gói trên máy đã cũ, vẫn ghi bản 25.0.4.1,
-trong khi server đã thay bằng bản mới hơn. Dòng cuối của lỗi, ở khối dưới, gợi ý luôn cách sửa: chạy <code>apt update</code> rồi cài lại, và lần
-ấy apt cài bản 25.0.5.0.3 như khối trên.</p>
+<p>Trên máy mình, lần đầu mình chạy thẳng <code>apt install</code> mà chưa chạy <code>apt update</code>, và apt báo lỗi 404, nghĩa là nó đi tải
+một version Java mà server của Ubuntu không còn giữ. Danh sách package trên máy đã cũ, vẫn ghi version 25.0.4.1, trong khi server
+đã thay bằng version mới hơn. Chạy <code>apt update</code> rồi cài lại thì apt cài version 25.0.5.0.3 như khối trên.</p>
 </div>
-<pre class="band"><code>$ sudo apt install openjdk-25-jre-headless
-...
-E: Failed to fetch http://security.ubuntu.com/ubuntu/pool/main/o/openjdk-25/openjdk-25-jre-headless_25.0.4.1%2b1-1%7e26.04.4_amd64.deb  404  Not Found [IP: 91.189.90.11 80]
-E: Unable to fetch some archives, maybe run apt update or try with --fix-missing?</code></pre>
 
 <div class="prose">
 <h3 class="step-h" id="lab-6"><span>bước 6</span> Kiểm tra Java</h3>
@@ -378,12 +390,13 @@ OpenJDK Runtime Environment (build 25.0.5.0.3+1-1-26.04.1-Ubuntu)
 OpenJDK 64-Bit Server VM (build 25.0.5.0.3+1-1-26.04.1-Ubuntu, mixed mode, sharing)</code></pre>
 
 <div class="prose">
-<h3 class="step-h" id="lab-7"><span>bước 7</span> Chép tệp jar sang Ubuntu</h3>
-<aside class="rail-note done-note"><p><b>xong khi</b> <code>ls -l ~/lab</code> có <code>sample-app.jar</code> nặng 24.505.709 byte.</p><p><b>chưa được thì</b> nếu <code>cp</code> báo <code>No such file or directory</code>, path sau <code>/mnt</code> chưa khớp chỗ bạn để repo, hoặc bạn chưa build tệp jar ở Bài 03.</p></aside>
-<p>Tệp jar của app mẫu đã build trên Windows ở Bài 03, nằm trong thư mục <code>lab/sample-app/target</code> của repo. Java trên Ubuntu chạy thẳng được tệp jar nằm trong <code>/mnt</code>, nhưng đọc tệp của Windows qua <code>/mnt</code> chậm hơn đọc tệp của chính Ubuntu. Vì vậy bạn chép tệp jar vào thư mục <code>~/lab</code>, tức thư mục <code>lab</code> trong home directory <code>/home/user</code>.</p>
+<h3 class="step-h" id="lab-7"><span>bước 7</span> Chép file jar sang Ubuntu</h3>
+<aside class="rail-note done-note"><p><b>xong khi</b> <code>ls -l ~/lab</code> có dòng <code>sample-app.jar</code>.</p><p><b>chưa được thì</b> nếu <code>cp</code> báo không tìm thấy file, path sau <code>/mnt</code> chưa khớp chỗ bạn để repo, hoặc bạn chưa build file jar ở Bài 03.</p></aside>
+<p>File jar của app mẫu đã build trên Windows ở Bài 03, nằm trong thư mục <code>lab/sample-app/target</code> của repo. Java trên Ubuntu chạy thẳng được file jar nằm trong <code>/mnt</code>, nhưng đọc file của Windows qua <code>/mnt</code> chậm hơn đọc file của chính Ubuntu. Vì vậy bạn chép file jar vào <code>~/lab</code>, tức thư mục lab nằm trong home directory. Lệnh <code>cp</code> chép file từ path
+thứ nhất sang path thứ hai.</p>
 
-<p>Nếu ở Bài 03 bạn clone repo ngay lúc mở Git Bash thì repo nằm ở <code>C:\Users\&lt;tên bạn&gt;\devops-self-learning</code>, trong Ubuntu là <code>/mnt/c/Users/&lt;tên bạn&gt;/devops-self-learning</code>. Lệnh <code>cp</code> dưới viết theo path ấy: bạn thay <code>&lt;tên bạn&gt;</code> bằng tên thư mục user Windows của bạn, cả dấu <code>&lt;</code> và <code>&gt;</code>. Không nhớ tên ấy thì gõ <code>ls /mnt/c/Users</code> để xem. Repo để chỗ khác thì thay cả đoạn trước <code>/lab/sample-app</code> bằng chỗ ấy; repo của mình nằm ở ổ X, trong Ubuntu là <code>/mnt/x/IdeaProjects/devops_selfLearning</code>.</p>
-<p>Gõ lần lượt ba lệnh dưới vào cửa sổ Ubuntu. Lệnh <code>mkdir -p</code> tạo thư mục <code>~/lab</code>, và nếu thư mục đã có thì nó cũng không báo lỗi. Rồi <code>cp</code> chép tệp jar từ path thứ nhất sang thư mục ấy, và <code>ls -l</code> in tên tệp trong thư mục ấy kèm cỡ tính bằng byte để bạn so với lúc build. Dòng <code>total</code> và cột quyền ở đầu thì bạn cứ đọc lướt; cột cỡ tệp và cột ngày giờ thì đoạn dưới nói.</p>
+<p>Nếu ở Bài 03 bạn clone repo ngay lúc mở Git Bash thì repo nằm ở <code>C:\Users\&lt;tên bạn&gt;\devops-self-learning</code>, trong Ubuntu là <code>/mnt/c/Users/&lt;tên bạn&gt;/devops-self-learning</code>. Lệnh <code>cp</code> dưới viết theo path ấy. Bạn thay cả cụm <code>&lt;tên bạn&gt;</code>, kể cả hai dấu ngoặc nhọn, bằng tên thư mục user Windows của bạn. Không nhớ tên ấy thì gõ <code>ls /mnt/c/Users</code> để xem. Repo để chỗ khác thì thay cả đoạn trước <code>/lab/sample-app</code> bằng chỗ ấy.</p>
+<p>Gõ lần lượt ba lệnh dưới vào cửa sổ Ubuntu. Lệnh <code>mkdir -p</code> tạo thư mục <code>~/lab</code>, và nếu thư mục đã có thì nó cũng không báo lỗi. Rồi <code>cp</code> chép file jar sang thư mục ấy, và <code>ls -l</code> in tên file trong thư mục ấy kèm cỡ tính bằng byte để bạn so với lúc build. Dòng <code>total</code> và cột quyền ở đầu thì bạn cứ đọc lướt.</p>
 </div>
 <pre class="band"><code>$ mkdir -p ~/lab
 $ cp /mnt/c/Users/&lt;tên bạn&gt;/devops-self-learning/lab/sample-app/target/sample-app.jar ~/lab/
@@ -391,12 +404,12 @@ $ ls -l ~/lab
 total 23932
 -rwxr-xr-x 1 user user 24505709 Nov 13 19:33 sample-app.jar</code></pre>
 <div class="prose">
-<p>Tệp vẫn nặng 24.505.709 byte như trên Windows, vì <code>cp</code> chép nguyên từng byte. Ngày giờ ghi trên tệp là lúc <code>cp</code> tạo bản chép. Tệp ghi 19:33 ngày 13/11 dù mình chép lúc 2 giờ 33 sáng 14/11 giờ Việt Nam, vì Ubuntu trên máy mình tính giờ theo UTC,
+<p>File vẫn nặng 24.505.709 byte như trên Windows, vì <code>cp</code> chép nguyên từng byte. Ngày giờ ghi trên file là lúc <code>cp</code> tạo bản chép. File ghi 19:33 ngày 13/11 dù mình chép lúc 2 giờ 33 sáng 14/11 giờ Việt Nam, vì Ubuntu trên máy mình tính giờ theo UTC,
 giờ quốc tế chậm hơn giờ Việt Nam 7 tiếng.</p>
 
 <h3 class="step-h" id="lab-8"><span>bước 8</span> Chạy app</h3>
-<aside class="rail-note done-note"><p><b>xong khi</b> dòng cuối ghi <code>PID = ..., listening on port 8080</code>.</p><p><b>lưu ý</b> để yên cửa sổ này cho app chạy; bước 9 gõ lệnh ở một cửa sổ khác.</p></aside>
-<p>Tệp jar chạy được trên Linux mà không cần build lại, vì jar chứa bytecode của JVM, máy nào có Java cũng chạy được. Chạy nó y như
+<aside class="rail-note done-note"><p><b>xong khi</b> dòng cuối ghi <code>PID = &lt;số&gt;, listening on port 8080</code>.</p><p><b>lưu ý</b> để yên cửa sổ này cho app chạy; bước 9 gõ lệnh ở một cửa sổ khác.</p></aside>
+<p>File jar chạy được trên Linux mà không cần build lại, vì trong jar là các class đã biên dịch cho JVM chứ không cho riêng Windows, nên máy nào có Java cũng chạy được. Chạy nó y như
 trên Windows: gõ lần lượt hai lệnh dưới vào cửa sổ Ubuntu. Dòng cần đọc là dòng cuối, nơi app mẫu in PID. Mình bỏ cột ngày giờ ở đầu hai dòng log cho gọn.</p>
 </div>
 <pre class="band"><code>$ cd ~/lab
@@ -408,8 +421,8 @@ INFO 2338 --- [sample-app] [           main] sampleapp.SampleApp                
 
 <div class="prose">
 <h3 class="step-h" id="lab-9"><span>bước 9</span> Gọi app từ cửa sổ thứ hai</h3>
-<aside class="rail-note done-note"><p><b>xong khi</b> curl in <code>{"pid":...,"app":"sample-app"}</code>, PID trùng số ở bước 8.</p><p><b>chưa được thì</b> nếu curl báo không kết nối được, xem cửa sổ chạy app ở bước 8 còn chạy không.</p></aside>
-<p>Cứ để app chạy trong cửa sổ ấy, rồi mở thêm một cửa sổ Ubuntu nữa để gọi nó, cũng bằng phím Windows rồi gõ <code>ubuntu</code> như ở bước 3. App mẫu trả về PID của nó. Vẫn tệp jar ấy, vẫn code ấy, nhưng giờ nó là một process trên kernel Linux, PID 2338.</p>
+<aside class="rail-note done-note"><p><b>xong khi</b> curl in <code>{"pid":&lt;số&gt;,"app":"sample-app"}</code>, PID trùng số ở bước 8.</p><p><b>chưa được thì</b> nếu curl không in gì, xem cửa sổ chạy app ở bước 8 còn chạy không.</p></aside>
+<p>Cứ để app chạy trong cửa sổ ấy, rồi mở thêm một cửa sổ Ubuntu nữa để gọi nó, cũng bằng phím Windows rồi gõ <code>ubuntu</code> như ở bước 3. Option <code>-s</code> của curl, như ở Bài 02, tắt thanh tiến độ và cả dòng lỗi, nên lệnh chỉ in chữ app trả về. App mẫu trả về PID của nó. Vẫn file jar ấy, vẫn code ấy, nhưng giờ nó là một process trên kernel Linux, PID 2338.</p>
 </div>
 <pre class="band"><code>$ curl -s http://localhost:8080/
 {"pid":2338,"app":"sample-app"}</code></pre>
@@ -422,8 +435,8 @@ lại, lần sau mở Ubuntu là có sẵn. Đóng hết các cửa sổ Ubuntu,
 <code>wsl --shutdown</code> trong PowerShell.</p>
 
 <p class="answer">Vậy là trên laptop đã có một máy Linux: Windows dựng một VM, chạy kernel Linux trong đó, và Ubuntu chạy
-trên kernel ấy. Lệnh bạn gõ vào máy ấy đi qua bash. Builtin như <code>cd</code> thì bash tự làm, lệnh khác thì bash tìm tệp
-trong PATH rồi nhờ kernel tạo process để chạy tệp đó, kể cả <code>java -jar</code> của app mẫu.</p>
+trên kernel ấy. Lệnh bạn gõ vào máy ấy đi qua bash. Builtin như <code>cd</code> thì bash tự làm, lệnh khác thì bash tìm file
+trong PATH rồi nhờ kernel tạo process để chạy file đó, kể cả <code>java -jar</code> của app mẫu.</p>
 </div>
 
 </section>
@@ -441,7 +454,7 @@ trong PATH rồi nhờ kernel tạo process để chạy tệp đó, kể cả <
   <a href="https://learn.microsoft.com/en-us/windows/wsl/compare-versions">learn.microsoft.com/en-us/windows/wsl/compare-versions</a></li>
   <li>GNU, <em>Bash Reference Manual</em>, mục 3.7 Executing Commands: bash tìm chương trình theo PATH thế nào.
   <a href="https://www.gnu.org/software/bash/manual/bash.html#Executing-Commands">gnu.org/software/bash/manual/bash.html#Executing-Commands</a></li>
-  <li>Ubuntu, trang hướng dẫn <code>apt</code> (bản 24.04; bản 26.04 dùng cùng lệnh).
+  <li>Ubuntu, trang hướng dẫn <code>apt</code> (version 24.04; version 26.04 dùng cùng lệnh).
   <a href="https://manpages.ubuntu.com/manpages/noble/man8/apt.8.html">manpages.ubuntu.com/manpages/noble/man8/apt.8.html</a></li>
   <li>Randall Munroe, xkcd 149, <em>Sandwich</em>. <a href="https://xkcd.com/149/">xkcd.com/149</a></li>
 </ol>
@@ -465,8 +478,8 @@ trong PATH rồi nhờ kernel tạo process để chạy tệp đó, kể cả <
 
 </div>
 
-<script src="../../assets/app.js?v=04240645"></script>
-<script src="../../assets/terms.js?v=04240645"></script>
-<script src="lesson.js?v=e7267d62"></script>
+<script src="../../assets/app.js?v=67fc16d7"></script>
+<script src="../../assets/terms.js?v=67fc16d7"></script>
+<script src="lesson.js?v=8e36a0af"></script>
 </body>
 </html>

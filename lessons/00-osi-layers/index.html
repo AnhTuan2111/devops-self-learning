@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bài 00: Bấm like trên facebook.com, bảy layer OSI</title>
 <meta name="description" content="Bấm like trên facebook.com thì phía sau browser xảy ra những gì: dựng bảy layer của mô hình OSI từ dưới lên, rồi đi theo cú like qua cả bảy layer.">
-<link rel="stylesheet" href="../../assets/style.css?v=04240645">
-<link rel="stylesheet" href="../../assets/terms.css?v=04240645">
-<link rel="stylesheet" href="lesson.css?v=8d178100">
+<link rel="stylesheet" href="../../assets/style.css?v=67fc16d7">
+<link rel="stylesheet" href="../../assets/terms.css?v=67fc16d7">
+<link rel="stylesheet" href="lesson.css?v=c324d4ba">
 <link rel="icon" href="../../assets/favicon.svg">
 </head>
 <body data-lesson="00">
@@ -22,20 +22,20 @@
 <header class="hero">
   <p class="eyebrow">Module 0 · Bài 00</p>
   <h1>Bấm like trên facebook.com: <span class="hl">bảy layer OSI</span></h1>
-  <p class="lede">Một cú like đi từ máy bạn tới server của Facebook rồi quay về, qua cả chục thiết bị ở giữa. Người ta chia
-  việc đưa dữ liệu đi xa như vậy thành bảy layer, gọi là mô hình OSI, và bài này dựng bảy layer ấy từ dưới lên.</p>
+  <p class="lede">Một cú like đi từ máy bạn tới server của Facebook, qua cả chục thiết bị ở giữa, rồi câu trả lời đi ngược
+  về. Người ta chia việc đưa dữ liệu đi xa như vậy thành bảy layer, gọi là mô hình OSI.</p>
   <div class="meta">
     <span class="chip">Lab: Git Bash trên máy bạn</span>
   </div>
-  <div class="hero-mark tower" role="img" aria-label="Bảy layer OSI xếp chồng; request like rơi từ layer 7 xuống layer 1, qua layer 4, 3, 2 thì được bọc thêm một header.">
+  <div class="hero-mark tower" role="img" aria-label="Bảy layer OSI xếp chồng; request like rơi từ layer 7 xuống layer 1, qua layer 6, 4, 3, 2 thì được bọc thêm một header.">
     <div class="floor c7" data-layer="7"><b>7</b><span>application</span><em>viết ra request like</em></div>
     <div class="floor c6" data-layer="6"><b>6</b><span>presentation</span><em>hai đầu hiểu dữ liệu như nhau</em></div>
     <div class="floor c5" data-layer="5"><b>5</b><span>session</span><em>giữ cuộc trao đổi</em></div>
     <div class="floor c4" data-layer="4"><b>4</b><span>transport</span><em>tới đúng chương trình, đủ và đúng thứ tự</em></div>
     <div class="floor c3" data-layer="3"><b>3</b><span>network</span><em>đi qua nhiều mạng tới đúng máy</em></div>
-    <div class="floor c2" data-layer="2"><b>2</b><span>data link</span><em>tới thiết bị kế bên</em></div>
+    <div class="floor c2" data-layer="2"><b>2</b><span>data link</span><em>tới thiết bị kế tiếp</em></div>
     <div class="floor c1" data-layer="1"><b>1</b><span>physical</span><em>chở số 0 và 1</em></div>
-    <span class="packet" aria-hidden="true"><i class="w2"></i><i class="w3"></i><i class="w4"></i><b>like</b></span>
+    <span class="packet" aria-hidden="true"><i class="w2"></i><i class="w3"></i><i class="w4"></i><i class="w6"></i><b>like</b></span>
   </div>
 </header>
 
@@ -66,27 +66,31 @@
 <h2 id="behind-the-click">Phía sau một cú like</h2>
 
 <p>Bạn bấm like một bài trên facebook.com thì trên màn hình chỉ thấy cái nút đổi màu. Phía sau, cú bấm ấy rời máy bạn, đi
-qua cục phát WiFi trong nhà và hơn chục thiết bị chuyển tiếp của nhà mạng rồi mới tới server của Facebook, và server gửi câu
-trả lời đi ngược về. Mỗi lần dữ liệu được chuyển từ thiết bị này sang thiết bị kế tiếp gọi là một chặng. Từ laptop của mình
-tới facebook.com là 14 chặng, và ở phần Lab bạn sẽ tự dò được đường đi ấy.</p>
+qua cục phát WiFi trong nhà, qua mấy thiết bị chuyển tiếp của nhà mạng rồi của vài mạng khác mới tới server của Facebook. Tới
+nơi rồi thì server gửi câu trả lời đi ngược về. Mỗi lần dữ liệu được chuyển từ thiết bị này sang thiết bị kế tiếp gọi là một chặng. Từ
+laptop của mình tới facebook.com là 14 chặng, và ở phần Lab bạn sẽ tự dò được đường đi ấy. Vậy trên 14 chặng ấy, những việc
+gì phải xảy ra để cú like tới được server?</p>
 
 <h2 id="why-layers">Chia việc thành layer</h2>
 
-<p>Đưa cú like đi xa như vậy cần rất nhiều việc nhỏ, nên người ta chia ra từng phần chứ không làm một khối to. Bạn đã làm
-đúng điều này khi tách app Spring Boot thành controller, service và repository: mỗi lớp lo một việc, và controller không cần
-biết repository nối tới database kiểu gì. Mạng chia việc như thế, và mỗi phần việc gọi là một <strong>layer</strong>. Layer nào
+<p>Đưa cú like đi xa như vậy cần rất nhiều việc nhỏ, nên người ta chia ra từng phần chứ không làm một khối to. Bạn cũng làm
+vậy khi tách app Spring Boot thành controller, service và repository: mỗi phần lo một việc, và controller không cần biết
+repository nối tới database kiểu gì. Mạng chia việc như thế, và mỗi phần việc gọi là một <strong>layer</strong>. Layer nào
 cũng chỉ lo phần của mình, phần còn lại nhờ layer ngay dưới làm, nên browser không cần biết máy bạn đang dùng WiFi hay cắm dây
 mạng.</p>
 
-<p>Chỗ khác với app là các layer xếp chồng lên nhau, trên cùng là chương trình như browser, dưới cùng là phần chạm vào dây
-mạng hay sóng WiFi. Laptop của bạn chạy cả chồng ấy, và server của Facebook cũng chạy cả chồng giống vậy. Cú like đi xuống từ
-trên cùng tới dưới cùng của laptop, qua mạng, rồi đi ngược lên từ dưới cùng tới trên cùng của server.</p>
+<p>Các layer xếp chồng lên nhau, trên cùng là chương trình như browser, dưới cùng là phần chạm vào dây mạng hay sóng
+WiFi. Khác với app, chồng ấy không nằm ở một chỗ: laptop của bạn chạy cả chồng, và server của Facebook cũng chạy cả chồng
+giống vậy. Cú like đi xuống từ trên cùng tới dưới cùng của laptop, qua mạng, rồi đi ngược lên từ dưới cùng tới trên cùng của
+server.</p>
 
 <h2 id="osi">Bảy layer của mô hình OSI</h2>
 
 <p>Chồng layer ấy gồm những layer nào? Cách được dạy nhiều nhất chia thành bảy layer, gọi là mô hình <strong>OSI</strong>
-(Open Systems Interconnection), do ISO, tổ chức đặt ra các tiêu chuẩn quốc tế, công bố năm 1984. Hình 1 là đoạn liệt kê bảy layer
-ấy trong văn bản chuẩn X.200 của <button type="button" class="term" data-term="itu-t">ITU-T</button>, bản tiếng Anh, tải miễn phí.</p>
+(Open Systems Interconnection), do ISO, tổ chức đặt ra các tiêu chuẩn quốc tế, công bố.</p>
+
+<p>Bảy layer ấy cũng có trong X.200, một văn bản của <button type="button" class="term" data-term="itu-t">ITU-T</button>
+có cùng nội dung với bản của ISO. X.200 viết bằng tiếng Anh và tải miễn phí được, nên Hình 1 trích bảy layer từ văn bản này.</p>
 
 <figure class="fig">
 <blockquote class="src" lang="en">
@@ -112,24 +116,25 @@ layer nào cũng giải quyết một chuyện mà layer ngay dưới nó không
 
 <!-- Phần: layer 1 và 2 -->
 <section class="part" id="lower-layers">
-<header class="part-head"><p class="part-title">layer 1, 2</p><p class="part-note">chở bit, tới thiết bị kế bên</p></header>
+<header class="part-head"><p class="part-title">layer 1, 2</p><p class="part-note">chở bit, tới thiết bị kế tiếp</p></header>
 
 <h2 id="physical" class="layer-h c1" data-layer="1">Layer <span class="layer-badge c1">1</span> Physical: chở số 0 và 1</h2>
 
 <p>Máy tính chỉ làm việc với số 0 và số 1, mỗi số gọi là một <strong>bit</strong>. Layer 1 biến bit thành tín hiệu đi được
-trong thế giới thật: sóng radio nếu bạn dùng WiFi, xung điện nếu cắm dây mạng, xung ánh sáng nếu đi trong cáp quang. Thiết
-bị làm việc này trong máy bạn là NIC (network interface card), tấm card cắm vào máy để nối với mạng.</p>
+trong thế giới thật: sóng radio nếu bạn dùng WiFi, xung điện nếu cắm dây mạng, xung ánh sáng nếu đi trong cáp quang.</p>
+
+<p>Thiết bị làm việc này trong máy bạn là NIC (network interface card), tấm card cắm vào máy để nối với mạng.</p>
 
 <figure class="fig photo side">
-  <a class="img-src" href="https://commons.wikimedia.org/wiki/File:Intel_X540-T2.jpg" target="_blank" rel="noopener noreferrer" data-credit="Ảnh: Dmitry Nosachev · Wikimedia Commons · CC BY-SA 4.0, đã chuyển đen trắng" aria-label="Nguồn ảnh: Dmitry Nosachev · Wikimedia Commons · CC BY-SA 4.0"><img src="img/nic-two-port.webp" width="900" height="620" loading="lazy" alt="Một NIC dùng cho server, có tản nhiệt lớn và hai cổng cắm cáp mạng ở mặt gắn vỏ máy."></a>
-  <figcaption><b>Ảnh 1</b> NIC Intel X540-T2 dùng cho server. Chip trên card đổi bit thành xung điện chạy trên dây, và
+  <a class="img-src" href="https://commons.wikimedia.org/wiki/File:Intel_X540-T2.jpg" target="_blank" rel="noopener noreferrer" data-credit="Ảnh: Dmitry Nosachev · Wikimedia Commons · CC BY-SA 4.0, đã tách nền và chuyển hai tông" aria-label="Nguồn ảnh: Dmitry Nosachev · Wikimedia Commons · CC BY-SA 4.0"><img src="img/nic-two-port.webp" width="900" height="620" loading="lazy" alt="Một NIC dùng cho server, có tản nhiệt lớn và hai cổng cắm cáp mạng ở mặt gắn vỏ máy."></a>
+  <figcaption><b>Ảnh 1</b> NIC Intel X540-T2 dùng cho server. Chip trên NIC đổi bit thành xung điện chạy trên dây, và
   đổi ngược lại khi nhận.</figcaption>
 </figure>
 
 <p>Ra khỏi nhà, dữ liệu thường đi trong cáp quang, kể cả cáp đặt dưới đáy biển nối các châu lục như ở Ảnh 2.</p>
 
 <figure class="fig photo">
-  <a class="img-src" href="https://commons.wikimedia.org/wiki/File:Submarine_Optical_Cables.jpg" target="_blank" rel="noopener noreferrer" data-credit="Ảnh: Lonnie Hagadorn · Wikimedia Commons · CC BY-SA 4.0, đã chuyển đen trắng" aria-label="Nguồn ảnh: Lonnie Hagadorn · Wikimedia Commons · CC BY-SA 4.0"><img src="img/submarine-cable.webp" width="1200" height="803" loading="lazy" alt="Bốn mẫu cáp quang biển cắt ngang đặt cạnh nhau, có nhãn chú thích từng layer: lõi sợi quang, dây đồng cấp điện, lớp giáp thép."></a>
+  <a class="img-src" href="https://commons.wikimedia.org/wiki/File:Submarine_Optical_Cables.jpg" target="_blank" rel="noopener noreferrer" data-credit="Ảnh: Lonnie Hagadorn · Wikimedia Commons · CC BY-SA 4.0, đã tách nền và chuyển hai tông" aria-label="Nguồn ảnh: Lonnie Hagadorn · Wikimedia Commons · CC BY-SA 4.0"><img src="img/submarine-cable.webp" width="1200" height="803" loading="lazy" alt="Bốn mẫu cáp quang biển cắt ngang đặt cạnh nhau, có nhãn chú thích từng phần: lõi sợi quang, dây đồng cấp điện, lớp giáp thép."></a>
   <figcaption><b>Ảnh 2</b> Mẫu cắt ngang của bốn loại cáp quang biển. Bit đi thành ánh sáng trong sợi quang ở lõi, bọc ngoài
   là dây đồng cấp điện và các lớp giáp thép.</figcaption>
 </figure>
@@ -137,21 +142,28 @@ bị làm việc này trong máy bạn là NIC (network interface card), tấm c
 <p>Layer 1 chỉ lo chở, không lo bit tới máy nào. Laptop, điện thoại và TV trong nhà cùng bắt một sóng WiFi, vậy bit phát ra
 thì máy nào nhận?</p>
 
-<h2 id="data-link" class="layer-h c2" data-layer="2">Layer <span class="layer-badge c2">2</span> Data Link: tới thiết bị kế bên</h2>
+<h2 id="data-link" class="layer-h c2" data-layer="2">Layer <span class="layer-badge c2">2</span> Data Link: tới thiết bị kế tiếp</h2>
 
 <p>NIC nào cũng có một địa chỉ riêng gắn từ lúc sản xuất, gọi là <strong>địa chỉ MAC</strong>, viết thành sáu cặp ký
-tự <button type="button" class="term" data-term="hex">hex</button>, như <code>20-0B-74-xx-xx-xx</code> trên máy mình. Layer 2
-viết MAC gửi và MAC nhận thành một đoạn thông tin ngắn gắn ngay trước dữ liệu, gọi là <strong>header</strong>, và ở layer này
-nó là MAC header. Máy nào thấy MAC nhận không phải của nó thì bỏ qua. Dữ liệu đã có MAC header gọi là <strong>frame</strong>.</p>
+tự <button type="button" class="term" data-term="hex">hex</button>, như <code>20-0B-74-xx-xx-xx</code> trên máy mình.</p>
 
-<p>Trong nhà bạn, việc đưa frame tới đúng máy do cục phát WiFi lo. Thật ra nó gộp hai thiết bị vào một hộp: <strong>switch</strong>,
-phần có nhiều cổng cắm dây mạng và nhớ máy nào cắm ở cổng nào, và <strong>access point</strong>, phần phát sóng cho máy dùng WiFi.
-Frame tới máy mang MAC nhận nhờ một trong hai phần ấy.</p>
+<p>Mỗi lần gửi, layer 2 viết địa chỉ MAC của máy gửi và của máy nhận, gọi tắt là MAC gửi và MAC nhận, thành một đoạn thông tin
+ngắn gắn ngay trước dữ liệu. Đoạn thông tin ấy gọi là <strong>header</strong>, và ở layer này nó là MAC header. Máy nào thấy
+MAC nhận không phải của nó thì bỏ qua.</p>
+
+<p>Dữ liệu đã có MAC header gọi là <strong>frame</strong>. Layer 2 đưa frame từ thiết bị này sang thiết bị kế tiếp, và trong
+nhà bạn thì việc đưa frame tới đúng máy do cục phát WiFi lo.</p>
+
+<p>Ở layer 2, cục phát WiFi có hai phần. Phần thứ nhất có nhiều cổng cắm dây mạng và nhớ máy nào cắm ở cổng nào, gọi là
+<strong>switch</strong>.</p>
+
+<p>Phần thứ hai phát sóng cho máy dùng WiFi, gọi là <strong>access point</strong>. Frame tới máy mang MAC nhận nhờ một trong
+hai phần ấy.</p>
 
 <figure class="fig photo">
   <div class="photo-row">
-    <figure><a class="img-src" href="https://commons.wikimedia.org/wiki/File:Lancom_GS-1108-3486.jpg" target="_blank" rel="noopener noreferrer" data-credit="Ảnh: Raimond Spekking · Wikimedia Commons · CC BY-SA 4.0, đã chuyển đen trắng" aria-label="Nguồn ảnh: Raimond Spekking · Wikimedia Commons · CC BY-SA 4.0"><img src="img/switch-8-port.webp" width="1200" height="560" loading="lazy" alt="Một switch màu đen, mặt trước có tám cổng cắm cáp mạng xếp một hàng, đánh số từ 1 tới 8."></a><div class="lbl">switch</div></figure>
-    <figure><a class="img-src" href="https://commons.wikimedia.org/wiki/File:Unifi_AC_Lite_Access_Point.jpg" target="_blank" rel="noopener noreferrer" data-credit="Ảnh: ServerGuruBrisbane · Wikimedia Commons · CC BY-SA 4.0, đã chuyển đen trắng" aria-label="Nguồn ảnh: ServerGuruBrisbane · Wikimedia Commons · CC BY-SA 4.0"><img src="img/access-point.webp" width="845" height="956" loading="lazy" alt="Một thiết bị hình đĩa tròn màu trắng gắn trên tường, giữa có một vòng đèn, phía dưới có một sợi cáp mạng đi vào."></a><div class="lbl">access point</div></figure>
+    <figure><a class="img-src" href="https://commons.wikimedia.org/wiki/File:Lancom_GS-1108-3486.jpg" target="_blank" rel="noopener noreferrer" data-credit="Ảnh: Raimond Spekking · Wikimedia Commons · CC BY-SA 4.0, đã tách nền và chuyển hai tông" aria-label="Nguồn ảnh: Raimond Spekking · Wikimedia Commons · CC BY-SA 4.0"><img src="img/switch-8-port.webp" width="1200" height="560" loading="lazy" alt="Một switch màu đen, mặt trước có tám cổng cắm cáp mạng xếp một hàng, đánh số từ 1 tới 8."></a><div class="lbl">switch</div></figure>
+    <figure><a class="img-src" href="https://commons.wikimedia.org/wiki/File:Unifi_AC_Lite_Access_Point.jpg" target="_blank" rel="noopener noreferrer" data-credit="Ảnh: ServerGuruBrisbane · Wikimedia Commons · CC BY-SA 4.0, đã cắt và chuyển hai tông" aria-label="Nguồn ảnh: ServerGuruBrisbane · Wikimedia Commons · CC BY-SA 4.0"><img src="img/access-point.webp" width="845" height="956" loading="lazy" alt="Một thiết bị hình đĩa tròn màu trắng gắn trên tường, giữa có một vòng đèn, phía dưới có một sợi cáp mạng đi vào."></a><div class="lbl">access point</div></figure>
   </div>
   <figcaption><b>Ảnh 3</b> Hai thiết bị layer 2: switch tám cổng Lancom GS-1108 bên trái, access point UniFi AC Lite bên
   phải.</figcaption>
@@ -170,14 +182,15 @@ mạng khác, nên muốn đi xa thì cần thêm layer 3.</p>
 
 <p>Layer 3 cho mỗi máy một địa chỉ cấp theo mạng mà máy đang nối vào, gọi là <strong>địa chỉ IP</strong>. Mang laptop sang
 quán cà phê thì IP đổi, còn MAC vẫn là MAC cũ. Vì IP đổi theo mạng nên nhìn địa chỉ là biết phải gửi về hướng nào; facebook.com
-có địa chỉ <code>57.144.64.1</code>. Layer 3 ghi IP gửi và IP nhận vào một header, và dữ liệu đã có header này gọi là
-<strong>packet</strong>.</p>
+có địa chỉ <code>57.144.64.1</code>.</p>
+
+<p>Layer 3 ghi IP gửi và IP nhận vào một header, và dữ liệu đã có header này gọi là <strong>packet</strong>.</p>
 
 <p>Thiết bị nối các mạng với nhau gọi là <strong>router</strong>. Router đọc IP nhận rồi chuyển packet sang mạng gần đích hơn.
 Cục phát WiFi là router đầu tiên trên đường đi, và từ laptop của mình tới facebook.com có 13 router như thế.</p>
 
 <figure class="fig photo side">
-  <a class="img-src" href="https://commons.wikimedia.org/wiki/File:Linksys-Wireless-G-Router.jpg" target="_blank" rel="noopener noreferrer" data-credit="Ảnh: Evan-Amos · Wikimedia Commons · public domain, đã chuyển đen trắng" aria-label="Nguồn ảnh: Evan-Amos · Wikimedia Commons · public domain"><img src="img/home-router.webp" width="800" height="600" loading="lazy" alt="Một cục phát WiFi màu đen có hai ăng-ten dựng đứng."></a>
+  <a class="img-src" href="https://commons.wikimedia.org/wiki/File:Linksys-Wireless-G-Router.jpg" target="_blank" rel="noopener noreferrer" data-credit="Ảnh: Evan-Amos · Wikimedia Commons · public domain, đã tách nền và chuyển hai tông" aria-label="Nguồn ảnh: Evan-Amos · Wikimedia Commons · public domain"><img src="img/home-router.webp" width="800" height="600" loading="lazy" alt="Một cục phát WiFi màu đen có hai ăng-ten dựng đứng."></a>
   <figcaption><b>Ảnh 4</b> Một cục phát WiFi trong nhà, router đầu tiên mà packet đi qua khi rời máy bạn.</figcaption>
 </figure>
 
@@ -206,17 +219,18 @@ mới. Giữa router nhà mạng và server còn nhiều router khác mà hình 
 <p>Layer 4 cho mỗi chương trình đang chờ nhận dữ liệu một con số riêng, gọi là <strong>port</strong>. App Spring Boot của
 bạn chạy ở <code>localhost:8080</code> thì có port 8080, còn trang <code>https://</code> như facebook.com dùng port 443.</p>
 
-<p>Mạng chở dữ liệu thành từng packet nhỏ, mỗi packet thường tối đa 1.500 byte, nên một trang web phải cắt ra nhiều packet.
-Giữa đường, packet có thể mất, hoặc tới nơi lộn thứ tự.</p>
+<p>Một packet chỉ chở được một lượng dữ liệu có hạn, nên một trang web phải cắt ra nhiều phần, mỗi phần đi trong một packet
+riêng. Giữa đường, packet có thể mất, hoặc tới nơi lộn thứ tự.</p>
 
-<p><strong>TCP</strong> (Transmission Control Protocol) lo chuyện ấy ở layer 4. Protocol là bộ quy ước mà hai bên cùng theo để nói chuyện
-với nhau, và TCP là protocol của layer 4. TCP cắt dữ liệu thành từng phần gọi là segment, đánh số từng segment, gửi lại segment bị mất
-và ráp các segment lại đúng thứ tự ở đầu kia. Số thứ tự và port được ghi vào TCP header.</p>
+<p>Muốn đầu kia nhận đủ các phần và ráp lại theo thứ tự thì hai máy phải theo cùng một bộ quy ước khi nói chuyện với nhau. Bộ
+quy ước ấy gọi là <strong>protocol</strong>.</p>
+
+<p><strong>TCP</strong> (Transmission Control Protocol) là một protocol của layer 4, và nó lo chuyện mất, lộn thứ tự ấy. TCP cắt
+dữ liệu thành từng phần, đánh số từng phần, gửi lại phần bị mất và ráp các phần lại theo thứ tự ở đầu kia.</p>
+
+<p>Mỗi phần TCP cắt ra gọi là <strong>segment</strong>. Số thứ tự của segment và port được ghi vào TCP header.</p>
 
 <p>Trước khi gửi dữ liệu, TCP ở hai máy trao đổi vài packet để mở một kết nối, và kết nối được giữ cho tới khi một bên đóng lại.</p>
-
-<p>UDP cũng dùng port nhưng không mở kết nối và không gửi lại packet mất, nên hợp với những câu hỏi đáp gọn trong một packet, như
-câu hỏi DNS mà bạn sẽ gặp ở layer 7.</p>
 
 </section>
 
@@ -229,33 +243,39 @@ giữa không đụng tới ba layer này.</p>
 
 <h2 id="session" class="layer-h c5" data-layer="5">Layer <span class="layer-badge c5">5</span> Session: giữ cuộc trao đổi</h2>
 
-<p>Layer 5 lo mở, giữ và đóng một cuộc trao đổi kéo dài qua nhiều lần hỏi đáp giữa hai chương trình. Ngoài đời, việc này không có
-phần mềm riêng mà nằm rải trong browser và app. Mở lại tab mà vẫn đăng nhập trông giống việc của layer 5, nhưng đó là cookie, và
-cookie là việc của layer 7.</p>
+<p>Layer 5 lo mở, giữ và đóng một cuộc trao đổi kéo dài qua nhiều lần hỏi đáp giữa hai chương trình. Cuộc trao đổi ấy nghe
+giống kết nối TCP ở layer 4, và ngoài đời hai thứ này khó tách ra, vì kết nối TCP đã được giữ từ lúc mở tới lúc đóng. Phần việc
+còn lại của layer 5 không có phần mềm riêng mà nằm rải trong browser và app.</p>
+
+<p>Mở lại tab mà vẫn đăng nhập trông giống việc của layer 5, nhưng thứ giữ bạn đăng nhập là cookie, mẩu dữ liệu nhỏ mà server
+nhờ browser cất giữ rồi gửi lại ở mỗi lần hỏi sau. Cookie là việc của layer 7.</p>
 
 <h2 id="presentation" class="layer-h c6" data-layer="6">Layer <span class="layer-badge c6">6</span> Presentation: hai đầu hiểu dữ liệu như nhau</h2>
 
 <p>Layer 6 lo cho hai đầu biểu diễn dữ liệu theo cùng một kiểu, ví dụ dùng chung một bảng mã cho chữ tiếng Việt có dấu.</p>
 
-<p>Việc encrypt, tức trộn dữ liệu để người ngoài không đọc được, cũng hay được xếp vào layer này. Chữ <code>s</code> trong
-<code>https</code> nghĩa là request được encrypt bằng <strong>TLS</strong> (Transport Layer Security) trước khi rời máy bạn. TLS chỉ
-encrypt request, còn IP header và TCP header để nguyên, nên router vẫn đọc được địa chỉ để chuyển packet mà không đọc được request.</p>
+<p>Việc encrypt, tức trộn dữ liệu để người ngoài không đọc được, cũng hay được xếp vào layer này.</p>
+
+<p>Chữ <code>s</code> trong <code>https</code> nghĩa là dữ liệu browser gửi đi được encrypt bằng <strong>TLS</strong> (Transport
+Layer Security) trước khi rời máy bạn. Tên TLS có chữ Transport Layer, nhưng tên ấy không đặt theo số layer của OSI, nên đừng vì
+cái tên mà xếp TLS vào layer 4. TLS chỉ encrypt dữ liệu ấy, còn IP header và TCP header để nguyên, nên router vẫn đọc được
+địa chỉ để chuyển packet mà không đọc được dữ liệu bên trong.</p>
 
 <h2 id="application" class="layer-h c7" data-layer="7">Layer <span class="layer-badge c7">7</span> Application: viết ra request like</h2>
 
 <p>Layer 7 là nơi cú like được viết ra, thành một request theo protocol <strong>HTTP</strong> (Hypertext Transfer Protocol),
-giống request mà controller có <code>@PostMapping</code> của bạn vẫn nhận. Request thật của Facebook mình không xem được,
-nên Hình 3 chỉ là dạng chung của request ấy.</p>
+giống request mà controller có <code>@PostMapping</code> của bạn vẫn nhận. Hình 3 là dạng chung của request ấy, không phải
+request thật của Facebook.</p>
 
 <figure class="fig">
 <pre><code>POST /&lt;path của Facebook&gt; HTTP/1.1
 Host: www.facebook.com
 Content-Type: application/json
-Cookie: &lt;phiên đăng nhập của bạn&gt;
+Cookie: &lt;cookie đăng nhập của bạn&gt;
 
 {"postId": "123456", "action": "like"}</code></pre>
-<figcaption><b>Hình 3</b> Dạng chung của request like, mình viết ra để minh hoạ. Dòng đầu là phương thức và path, tiếp
-theo là header, sau dòng trống là phần thân.</figcaption>
+<figcaption><b>Hình 3</b> Dạng chung của request like, mình viết ra để minh hoạ. Dòng đầu là method, tức việc request xin
+server làm, rồi tới path. Tiếp theo là header, và sau dòng trống là body, phần dữ liệu gửi kèm.</figcaption>
 </figure>
 
 <p>Trước khi gửi request, browser phải hỏi <strong>DNS</strong> (Domain Name System) để đổi tên
@@ -269,9 +289,9 @@ theo là header, sau dòng trống là phần thân.</figcaption>
 
 <h2 id="encapsulation">Đi xuống: bọc thêm từng header</h2>
 
-<p>Lúc bạn bấm like, request đi từ layer 7 xuống layer 1. Mỗi layer nhận khối byte từ layer ngay trên, không đọc bên trong, chỉ gắn
-thêm header của mình rồi giao cho layer ngay dưới. Riêng TLS còn encrypt khối byte, và TCP còn cắt nó thành segment. Việc gắn chồng
-từng header như vậy gọi là <strong>encapsulation</strong>.</p>
+<p>Lúc bạn bấm like, request đi từ layer 7 xuống layer 1. Mỗi layer nhận khối byte từ layer ngay trên mà không đọc bên
+trong, rồi giao cho layer ngay dưới; layer 6 (TLS), layer 4, layer 3 và layer 2 gắn thêm header của mình trước khi giao. Riêng
+TLS còn encrypt khối byte, và TCP còn cắt nó thành segment.</p>
 
 <figure class="fig">
 <div class="encap">
@@ -285,18 +305,18 @@ từng header như vậy gọi là <strong>encapsulation</strong>.</p>
     <div class="encap-tls"><span><b>TLS encrypt phần này</b></span></div>
     <div class="encap-notes"><p>gắn sau cùng, bóc đầu tiên</p><p>viết đầu tiên, đọc sau cùng</p></div>
     <div class="encap-btns">
-      <span class="encap-phase" data-phase="pack">máy bạn đóng gói</span>
+      <span class="encap-phase" data-phase="pack">máy bạn gắn header</span>
       <span class="encap-phase" data-phase="unpack">server bóc ra</span>
       <button class="diagram-btn" type="button" aria-pressed="false">dừng</button>
     </div>
   </div>
-<figcaption><b>Hình 4</b> Frame chở cú like. Request được viết trước, rồi TLS, layer 4, layer 3 lần lượt gắn header vào bên
-trái, layer 2 bọc MAC header ngoài cùng; server bóc theo chiều ngược lại.</figcaption>
+<figcaption><b>Hình 4</b> Frame chở cú like. Request được viết trước, rồi layer 6 (TLS), layer 4, layer 3 lần lượt gắn header
+vào bên trái, layer 2 bọc MAC header ngoài cùng; server bóc theo chiều ngược lại.</figcaption>
 </figure>
 
 <h2 id="down-and-up">Đi qua rồi đi lên</h2>
 
-<p>Tín hiệu đi qua cục phát WiFi và các router rồi tới server. Ở server, dữ liệu đi ngược từ layer 1 lên layer 7, mỗi layer
+<p>Tín hiệu đi qua cục phát WiFi rồi các router khác, tới server. Ở server, dữ liệu đi ngược từ layer 1 lên layer 7, mỗi layer
 bóc phần của mình, và cuối cùng chương trình của Facebook đọc được request like. Câu trả lời đi về theo chiều ngược lại.</p>
 
 <figure class="fig">
@@ -318,7 +338,7 @@ bóc phần của mình, và cuối cùng chương trình của Facebook đọc 
       <div class="cell c5" data-layer="5"><b>5</b><span><small>Session</small>giữ cuộc trao đổi</span></div>
       <div class="cell c4" data-layer="4"><b>4</b><span><small>Transport</small>ráp segment theo thứ tự</span></div>
       <div class="cell c3" data-layer="3"><b>3</b><span><small>Network</small>thấy IP nhận là của nó</span></div>
-      <div class="cell c2" data-layer="2"><b>2</b><span><small>Data Link</small>nhận từ thiết bị kế bên</span></div>
+      <div class="cell c2" data-layer="2"><b>2</b><span><small>Data Link</small>nhận từ thiết bị kế tiếp</span></div>
       <div class="cell c1" data-layer="1"><b>1</b><span><small>Physical</small>nhận tín hiệu trên dây</span></div>
     </div>
     <div class="bridge"><span>cục phát WiFi, router của nhà mạng và các mạng khác</span><i class="dot" aria-hidden="true"></i></div>
@@ -382,8 +402,8 @@ các lệnh ở cột cuối bạn sẽ chạy ở phần Lab.</p>
   <tbody>
     <tr data-layers="1 2"><td>Biểu tượng mạng bị gạch chéo, không bắt được WiFi</td><td>1, 2</td><td>hệ điều hành</td><td>xem lại WiFi, dây mạng</td></tr>
     <tr data-layers="3"><td>Lệnh dò đường dừng ở một router, các router sau không trả lời (<code>tracert</code> in dấu sao)</td><td>3</td><td><code>tracert</code></td><td><code>tracert</code>, lệnh dò các router trên đường đi</td></tr>
-    <tr data-layers="4"><td><code>Connection refused</code>: không có chương trình nào listen ở port đó</td><td>4</td><td>curl in ra, sau khi máy đích từ chối</td><td><code>curl -v</code>, lệnh gửi request HTTP rồi kể lại từng bước</td></tr>
-    <tr data-layers="6"><td>Browser báo certificate không hợp lệ hoặc hết hạn (certificate là giấy tờ server đưa ra để chứng minh nó là trang bạn muốn vào)</td><td>6 (TLS)</td><td>Browser</td><td><code>curl -v</code></td></tr>
+    <tr data-layers="4"><td><code>Connection refused</code>: không có chương trình nào đang chờ nhận dữ liệu ở port đó</td><td>4</td><td>curl in ra, sau khi máy đích từ chối</td><td><code>curl -v</code>, lệnh gửi request HTTP rồi kể lại từng bước</td></tr>
+    <tr data-layers="6"><td>Browser báo certificate không hợp lệ hoặc hết hạn (certificate là giấy tờ server đưa ra để chứng minh nó là trang bạn muốn vào)</td><td>6 (TLS)</td><td>browser</td><td><code>curl -v</code></td></tr>
     <tr data-layers="7"><td><code>Non-existent domain</code></td><td>7 (DNS)</td><td><code>nslookup</code> in ra, khi server DNS báo tên không tồn tại</td><td><code>nslookup</code>, lệnh hỏi DNS</td></tr>
     <tr data-layers="7"><td><code>Could not resolve host</code></td><td>7, hoặc 1 tới 3 nếu máy mất mạng</td><td>curl in ra, khi không đổi được tên thành địa chỉ</td><td><code>nslookup</code></td></tr>
   </tbody>
@@ -396,16 +416,19 @@ các lệnh ở cột cuối bạn sẽ chạy ở phần Lab.</p>
 <section class="part" id="lab">
 <header class="part-head"><p class="part-title">lab</p><p class="part-note">xem từng layer trên máy bạn</p></header>
 
-<p>Cả bốn lab gõ lệnh trong Git Bash, cửa sổ dòng lệnh đi kèm khi cài Git for Windows. Máy chưa có Git Bash thì tải bộ cài ở
+<p>Ở cả bốn lab, bạn gõ lệnh trong Git Bash, cửa sổ dòng lệnh đi kèm khi cài Git for Windows. Máy chưa có Git Bash thì tải bộ cài ở
 <a href="https://git-scm.com/downloads/win">git-scm.com/downloads/win</a> rồi cài, giữ các lựa chọn mặc định. Để mở Git Bash, bạn
 bấm phím Windows, gõ <code>git bash</code> rồi bấm Enter. Một cửa sổ nền đen hiện ra, dòng cuối kết thúc bằng dấu <code>$</code>.
 Dấu <code>$</code> ấy gọi là <strong>prompt</strong>, Git Bash in nó ra để báo đang chờ bạn gõ lệnh.</p>
 
 <p>Trong các khối dưới, dòng mở đầu bằng <code>$</code> là lệnh bạn gõ. Bạn gõ phần đứng sau dấu <code>$</code>, không gõ chính
 dấu ấy, rồi bấm Enter; các dòng còn lại là output máy in ra. Lệnh chạy xong thì dấu <code>$</code> hiện lại và bạn gõ được lệnh
-tiếp. Output là của máy mình ngày 30/10/2026; máy bạn sẽ ra địa chỉ khác nhưng cách đọc vẫn vậy.</p>
+tiếp. Output là của máy mình ngày 30/10/2026; máy bạn sẽ ra địa chỉ khác nhưng cách đọc vẫn vậy. Máy hôm đó chạy Windows 11 và
+curl 8.10.1.</p>
 
-<h2 id="lab-1" class="lab-h"><span class="lab-peek c2"><b>20-0B-74-xx-xx-xx</b><em>địa chỉ MAC của card WiFi bạn đang dùng</em></span>Lab 1: layer 2, địa chỉ MAC</h2>
+<p>Chữ nào trong output mà bài không nhắc tới thì bạn cứ đọc lướt.</p>
+
+<h2 id="lab-1" class="lab-h"><span class="lab-peek c2"><b>20-0B-74-xx-xx-xx</b><em>địa chỉ MAC của NIC WiFi mình đang dùng</em></span>Lab 1: layer 2, địa chỉ MAC</h2>
 
 <p>Gõ <code>getmac</code> rồi bấm Enter. Lệnh này in địa chỉ MAC của từng NIC trên máy.</p>
 
@@ -417,14 +440,14 @@ E8-9C-25-xx-xx-xx   Media disconnected
 20-0B-74-xx-xx-xx   \Device\Tcpip_{...}</code></pre>
 
 <p>Cột trái là địa chỉ MAC của từng NIC. Windows gọi cột này là Physical Address, nhưng MAC vẫn thuộc layer 2. Dòng cuối
-là card WiFi đang dùng, dòng giữa ghi <code>Media disconnected</code> là card đang không nối mạng, còn dòng đầu theo mình đoán
-là card ảo do phần mềm <button type="button" class="term" data-term="vpn">VPN</button> tạo ra.</p>
+là NIC WiFi đang dùng, dòng giữa ghi <code>Media disconnected</code> là NIC đang không nối mạng, còn dòng đầu theo mình đoán
+là NIC ảo do phần mềm <button type="button" class="term" data-term="vpn">VPN</button> tạo ra.</p>
 
 <h2 id="lab-2" class="lab-h"><span class="lab-peek c3 big"><b>14 chặng</b><em>từ laptop của mình tới facebook.com</em></span>Lab 2: layer 3, dò chuỗi router</h2>
 
-<p>Gõ <code>tracert -d facebook.com</code> rồi bấm Enter. <code>tracert</code> liệt kê các router mà packet đi qua, còn option
-<code>-d</code> bảo lệnh đừng đổi địa chỉ IP thành tên. Lệnh in mỗi chặng một dòng và chạy lâu hơn các lab khác; bạn chờ tới khi
-hiện dòng <code>Trace complete.</code> và dấu <code>$</code> quay lại. Mình đã ẩn địa chỉ các router của nhà mạng.</p>
+<p>Gõ <code>tracert -d facebook.com</code> rồi bấm Enter. <code>tracert</code> liệt kê các router mà packet đi qua. Phần
+<code>-d</code> thêm sau tên lệnh để đổi cách lệnh chạy, gọi là option, và option này bảo lệnh đừng đổi địa chỉ IP thành
+tên. Lệnh in mỗi chặng một dòng và chạy lâu hơn các lab khác; bạn chờ tới khi hiện dòng <code>Trace complete.</code> và dấu <code>$</code> quay lại. Mình đã ẩn địa chỉ các router của nhà mạng.</p>
 
 <figure class="fig">
 <ol class="route" aria-label="14 chặng từ laptop tới facebook.com">
@@ -470,14 +493,14 @@ over a maximum of 30 hops:
 Trace complete.</code></pre>
   </details>
 <figcaption><b>Hình 7</b> Đường đi từ laptop của mình tới facebook.com, đo ngày 30/10/2026. Mỗi dòng là một chặng, ba con số
-là ba lần thử tính cả đi lẫn về, còn dấu sao là lần thử không ai trả lời.</figcaption>
+là thời gian của ba lần thử, tính cả đi lẫn về, đo bằng mili giây (ms), còn dấu sao là lần thử không ai trả lời.</figcaption>
 </figure>
 
-<p>Dòng 1 là cục phát WiFi, dòng 2 theo mình đoán là <button type="button" class="term" data-term="modem">modem</button> của
-nhà mạng, và cả hai có địa chỉ <code>192.168...</code>, loại địa chỉ chỉ dùng trong mạng nhà. Dòng 6 toàn dấu sao là router
-không trả lời lệnh dò, chứ packet không mất ở đó, vì các dòng sau vẫn có kết quả. Dòng 14 là facebook.com.</p>
+<p>Dòng 1 là cục phát WiFi, dòng 2 có lẽ là <button type="button" class="term" data-term="modem">modem</button> của
+nhà mạng, và cả hai có địa chỉ <code>192.168...</code>, loại địa chỉ chỉ dùng trong mạng nội bộ, như mạng trong nhà.
+Dòng 6 toàn dấu sao là router không trả lời lệnh dò, chứ packet không mất ở đó, vì các dòng sau vẫn có kết quả. Dòng 14 là facebook.com.</p>
 
-<h2 id="lab-3" class="lab-h"><span class="lab-peek c7"><b>57.144.64.1</b><em>địa chỉ IPv4 của facebook.com</em></span>Lab 3: layer 7, hỏi DNS</h2>
+<h2 id="lab-3" class="lab-h"><span class="lab-peek c7"><b>57.144.64.1</b><em>địa chỉ IP của facebook.com</em></span>Lab 3: layer 7, hỏi DNS</h2>
 
 <p>Gõ <code>nslookup facebook.com</code> rồi bấm Enter. Lệnh này hỏi DNS xem facebook.com nằm ở địa chỉ nào.</p>
 
@@ -490,9 +513,11 @@ Name:    facebook.com
 Addresses:  2a03:2880:f31a:1:face:b00c:0:25de
           57.144.64.1</code></pre>
 
-<p>Khối trên là bên trả lời, theo mình đoán là cục phát WiFi đi hỏi hộ, nên có dòng <code>Non-authoritative answer</code>.
-Khối dưới là hai địa chỉ của facebook.com: <code>57.144.64.1</code> là địa chỉ IPv4 như ở layer 3, còn dòng dài là địa chỉ
-kiểu mới, IPv6.</p>
+<p>Khối trên là bên trả lời, có lẽ là cục phát WiFi đi hỏi hộ. Dòng <code>Non-authoritative answer</code> báo câu trả lời
+này không đến thẳng từ server DNS giữ tên facebook.com mà qua một bên đứng giữa.</p>
+
+<p>Khối dưới là hai địa chỉ của facebook.com. <code>57.144.64.1</code> là địa chỉ IP như ở layer 3, và loại viết bằng bốn số
+này gọi là IPv4. Dòng dài là địa chỉ kiểu mới, gọi là IPv6.</p>
 
 <h2 id="lab-4" class="lab-h"><span class="lab-peek c4 big"><b>200 OK</b><em>facebook.com trả lời thành công, sau khi TCP đã mở xong kết nối</em></span>Lab 4: layer 4 và layer 7 trong một lần gọi</h2>
 
@@ -509,18 +534,22 @@ lệnh. Option <code>-v</code> bảo curl kể lại từng bước, còn <code>
 &gt; GET / HTTP/1.1
 &gt; Host: www.facebook.com
 &gt; User-Agent: curl/8.10.1
+[…]
 * schannel: remote party requests renegotiation
 * schannel: renegotiating SSL/TLS connection
 * schannel: SSL/TLS connection renegotiated
-&lt; HTTP/1.1 200 OK</code></pre>
-<figcaption><b>Hình 8</b> Output của <code>curl -v</code> ngày 30/10/2026, đã lược bớt header. Dòng <code>*</code> là lời curl
-tự kể, <code>&gt;</code> là dữ liệu gửi đi, <code>&lt;</code> là dữ liệu nhận về.</figcaption>
+&lt; HTTP/1.1 200 OK
+[…]</code></pre>
+<figcaption><b>Hình 8</b> Output của <code>curl -v</code> ngày 30/10/2026, đã lược bớt header ở hai chỗ có dấu […]. Dòng mở
+đầu bằng <code>*</code> là lời curl tự kể. Dòng <code>&gt;</code> là dữ liệu gửi đi, dòng <code>&lt;</code> là dữ liệu nhận
+về.</figcaption>
 </figure>
 
 <p>Ba dòng đầu là DNS ở layer 7 trả về địa chỉ của <code>www.facebook.com</code>, khác địa chỉ ở Lab 3 vì đây là một tên khác.
-Dòng <code>Connected ... port 443</code> là TCP ở layer 4 mở xong kết nối. Sau đó request <code>GET</code>, lệnh xin một trang, đi ra
-và <code>200 OK</code> trở về ở layer 7. Chuyện TLS encrypt request không hiện ra, vì bản curl của Git for Windows dùng schannel, phần
-encrypt có sẵn của Windows, mà schannel gần như không báo lại gì; mấy dòng <code>schannel</code> bạn bỏ qua được.</p>
+Dòng <code>Connected ... port 443</code> là TCP ở layer 4 mở xong kết nối. Sau đó request có method <code>GET</code>, tức
+xin một trang, đi ra và <code>200 OK</code> trở về ở layer 7. Chuyện TLS encrypt request không hiện ra, vì bản curl của Git for
+Windows dùng schannel, phần encrypt có sẵn của Windows, mà schannel không kể lại các bước TLS làm lúc mở kết nối. Mấy dòng
+<code>schannel</code> bạn bỏ qua được.</p>
 
 </section>
 
@@ -573,8 +602,8 @@ encrypt có sẵn của Windows, mà schannel gần như không báo lại gì; 
 
 </div>
 
-<script src="../../assets/app.js?v=04240645"></script>
-<script src="../../assets/terms.js?v=04240645"></script>
-<script src="lesson.js?v=a5d6b619"></script>
+<script src="../../assets/app.js?v=67fc16d7"></script>
+<script src="../../assets/terms.js?v=67fc16d7"></script>
+<script src="lesson.js?v=cf264ac0"></script>
 </body>
 </html>

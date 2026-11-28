@@ -51,7 +51,7 @@
           floor.classList.add('active');
           packet.style.transform = mid(floor);
           const layer = Number(floor.dataset.layer);
-          if (layer <= 4) packet.classList.add(`has${layer}`);
+          if (layer <= 4 || layer === 6) packet.classList.add(`has${layer}`);
           await wait(430);
         }
         await wait(600);
@@ -59,7 +59,7 @@
         floors.forEach((f) => f.classList.remove('active'));
         await wait(500);
       },
-      final() { packet.classList.add('has4', 'has3', 'has2'); },
+      final() { packet.classList.add('has6', 'has4', 'has3', 'has2'); },
     }, { rest: 900 });
   }
 
@@ -108,7 +108,7 @@
     const bar = document.createElement('div');
     bar.className = 'lab-tabs'; bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', 'Chọn lab');
     const marker = document.createElement('i'); marker.className = 'lab-tab-mark'; marker.setAttribute('aria-hidden', 'true');
-    const names = ['MAC', 'tracert', 'nslookup', 'curl'];
+    const names = ['getmac', 'tracert', 'nslookup', 'curl'];
     const tabs = heads.map((h, i) => {
       const b = document.createElement('button');
       b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', panels[i].id);
@@ -159,7 +159,7 @@
   document.querySelectorAll('.part figure, .part .callout, .part .table-scroll')
     .forEach((el) => { el.classList.add('reveal'); revealIo.observe(el); });
 
-  // ---------- Hình 2: hai tòa nhà ----------
+  // ---------- Hình 5: hai tòa nhà ----------
   const towers = document.querySelector('.two-towers');
   if (towers) {
     const down = [...towers.querySelectorAll('[data-side="down"] .cell')];
@@ -196,16 +196,14 @@
     io.observe(el);
   }
 
-  // ---------- Hình 4 và Hình 5: chỉ hiện một lần, không lặp (chỉ mô hình bảy layer mới cần chạy liên tục) ----------
-  const tcp = document.querySelector('.tcp-header');
-  onceVisible(tcp, () => tcp.classList.add('shown'));
+  // ---------- Hình 7: chỉ hiện một lần, không lặp (chỉ mô hình bảy layer mới cần chạy liên tục) ----------
   const route = document.querySelector('.route');
   if (route) {
     route.querySelectorAll('li.hop').forEach((li, i) => li.style.setProperty('--i', i));
     onceVisible(route, () => route.classList.add('shown'));
   }
 
-  // ---------- Hình 6: máy đóng gói, đóng gói rồi bóc ra rồi lại đóng gói (boomerang) ----------
+  // ---------- Hình 4: máy bạn gắn header, server bóc ra, rồi lại gắn (boomerang) ----------
   const encap = document.querySelector('.encap');
   if (encap) {
     const block = (name) => encap.querySelector(`.encap-block.${name}`);
@@ -243,7 +241,7 @@
     }, { pauseBtn: encap.querySelector('.diagram-btn'), rest: 300 });
   }
 
-  // ---------- Hình 7: packet qua router ----------
+  // ---------- Hình 6: packet qua router ----------
   const hosts = document.querySelector('.three-hosts');
   if (hosts) {
     const cell = (host, layer) => hosts.querySelector(`[data-host="${host}"] .host-cell[data-layer="${layer}"]`);

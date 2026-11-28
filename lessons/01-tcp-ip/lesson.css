@@ -1,7 +1,7 @@
 /* Riêng Bài 01: trang dựng như một tuyến tàu chạy qua lưới router. Đầu trang là bản đồ đêm: dải đen tràn bề ngang, lưới
    router phóng to, bốn packet đi bốn đường. Tuyến tàu ngang dính dưới thanh đầu trang, packet đếm TTL lùi qua từng ga. Mỗi
    phần của bài mở bằng một biển ga; chữ đi cột giữa, sơ đồ tràn hết bề ngang. Chữ, ảnh, khối chú thích, bảng vẫn lấy từ
-   assets/style.css; tệp này thêm bố cục và các sơ đồ chạy được (gộp layer, tra routing table, tracert, BGP, DNS, bóc
+   assets/style.css; file này thêm bố cục và các sơ đồ chạy được (gộp layer, tra routing table, tracert, BGP, DNS, bóc
    byte). Hành vi ở lesson.js. */
 
 /* Màu theo tầng OSI, giống Bài 00 để hai bài đọc liền mạch */
@@ -209,7 +209,7 @@ details.raw pre { margin-top: 10px; }
   .t-block small { font-size: 11px; }
 }
 
-/* ---------------- Bảng 1: 12 gói của một lần curl ---------------- */
+/* ---------------- Bảng 1: 12 packet của một lần curl ---------------- */
 .packet-table td:nth-child(1), .packet-table td:nth-child(3) { white-space: nowrap; font-family: var(--f-mono); font-size: 14px; }
 .packet-table tr.g-hs td:first-child { box-shadow: inset 5px 0 0 var(--blue); }
 .packet-table tr.g-data td:first-child { box-shadow: inset 5px 0 0 var(--yellow); }

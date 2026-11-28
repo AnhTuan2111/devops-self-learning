@@ -17,7 +17,7 @@
   const lanes = document.querySelector('.lanes');
   if (lanes) {
     const STEPS = [
-      ['dns', 'Browser hỏi DNS: shop.example.com ở địa chỉ nào? DNS trả lời 203.0.113.10'],
+      ['dns', 'browser hỏi DNS: shop.example.com ở địa chỉ nào? DNS trả lời 203.0.113.10'],
       ['isp', 'mở kết nối TCP tới 203.0.113.10, port 443, qua các router của nhà mạng'],
       ['firewall', 'firewall: port 443 được phép, cho packet qua'],
       ['nginx', 'Nginx listen ở port 443'],
@@ -249,9 +249,9 @@
       d.classList.toggle('dead', dead.disk);
       // Màn hình người dùng hiện lỗi của chỗ hỏng đứng trước trên đường đi: DNS, rồi TLS, rồi app
       let r = { msg: 'HTTP/1.1 200', who: 'mọi chỗ còn hạn, ổ đĩa còn chỗ' };
-      if (dead.disk) r = { msg: 'HTTP/1.1 500', who: 'app viết status code 500; lý do là PostgreSQL ghi vào ổ đầy, hệ điều hành trả về lỗi No space left on device, và PostgreSQL báo lại lỗi ấy cho app' };
-      if (dead.cert) r = { msg: 'NET::ERR_CERT_DATE_INVALID', who: 'Browser tự kiểm tra ngày trên certificate rồi dừng' };
-      if (dead.domain) r = { msg: 'DNS_PROBE_FINISHED_NXDOMAIN', who: 'Browser viết, theo câu trả lời "không có tên này" của DNS' };
+      if (dead.disk) r = { msg: 'HTTP/1.1 500', who: 'app viết status code 500; lý do, theo kỳ vọng, là PostgreSQL ghi vào ổ đầy, hệ điều hành trả về lỗi No space left on device, và PostgreSQL báo lại lỗi ấy cho app' };
+      if (dead.cert) r = { msg: 'NET::ERR_CERT_DATE_INVALID', who: 'browser tự kiểm tra ngày trên certificate rồi dừng' };
+      if (dead.domain) r = { msg: 'DNS_PROBE_FINISHED_NXDOMAIN', who: 'browser viết, theo câu trả lời "không có tên này" của DNS' };
       screenMsg.textContent = r.msg; screenWho.textContent = r.who;
       clockFig.classList.toggle('err', dead.domain || dead.cert || dead.disk);
     }

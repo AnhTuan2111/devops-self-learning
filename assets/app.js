@@ -1,9 +1,9 @@
-/* DevOps Self-Learning, hành vi dùng chung cho mọi trang (hệ "Bauhaus", một kiểu duy nhất).
+/* DevOps lang băm, hành vi dùng chung cho mọi trang (hệ "Bauhaus", một kiểu duy nhất).
    0. Bộ sinh hình Bauhaus, hàm thuần, không đụng DOM. scripts/generate.mjs cũng require
       chính file này, nên ô của một bài ở trang chủ và ấn ký ở đầu trang bài luôn khớp nhau.
    1. Ấn ký của bài ở đầu trang (lưới 4×4 ô hình học, sinh cố định từ số bài)
    2. Nút bài trước / bài sau ở góc phải topbar
-   3. Chia trang thành TAB từ các <section class="tab"> nằm trong [data-tabs]
+   3. Chia trang thành tab từ các <section class="tab"> nằm trong [data-tabs]
    4. Danh sách "Tự kiểm tra" bấm được, nhớ theo trang, có thước đếm
    5. Nút chép lệnh trên mọi <pre> không phải sơ đồ
    Không có JS thì trang vẫn đọc được trọn vẹn: mọi tab hiện nối tiếp nhau.
@@ -13,7 +13,7 @@
   // ---- 0. Bộ sinh hình ----
   // Mỗi ô vuông = một nền + một hình cơ bản đã xoay. Vốn hình mở rộng từ tròn, vuông, tam giác
   // sang nửa tròn, phần tư tròn, vòng khuyên, vòm, thoi, sọc, lá, đều dựng từ cung và đoạn thẳng.
-  // Màu viết bằng CLASS (f-red, b-ink…), không viết mã màu, để CSS đổi được trạng thái (ô chưa học
+  // Màu viết bằng class (f-red, b-ink…), không viết mã màu, để CSS đổi được trạng thái (ô chưa học
   // chỉ còn nét viền) mà không phải sinh lại SVG.
   var Bauhaus = (function () {
     var KINDS = ['circle', 'dot', 'ring', 'half', 'quarter', 'tri', 'bars', 'arch', 'diamond', 'square', 'leaf'];
@@ -77,7 +77,7 @@
       return '<svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">' + out + '</svg>';
     }
 
-    // Ô của một bài ở trang chủ = ô ĐẦU TIÊN được vẽ trong ấn ký của chính bài đó
+    // Ô của một bài ở trang chủ = ô đầu tiên được vẽ trong ấn ký của chính bài đó
     // (cùng hạt giống, cùng thứ tự rút số), nên hai nơi luôn khớp nhau.
     function tile(num) {
       var r = rng(hash('glyph:' + num));
@@ -210,7 +210,7 @@
       var prev = panels[i - 1], next = panels[i + 1];
       var html = '';
       if (prev) html += '<button type="button" data-go="' + (i - 1) + '"><span class="dir">tab trước</span><span class="t">' + pad(i) + ' · ' + esc(prev.getAttribute('data-tab') || '') + '</span></button>';
-      if (next) html += '<button type="button" class="next' + (prev ? '' : ' only-next') + '" data-go="' + (i + 1) + '"><span class="dir">tab tiếp</span><span class="t">' + pad(i + 2) + ' · ' + esc(next.getAttribute('data-tab') || '') + '</span></button>';
+      if (next) html += '<button type="button" class="next' + (prev ? '' : ' only-next') + '" data-go="' + (i + 1) + '"><span class="dir">tab sau</span><span class="t">' + pad(i + 2) + ' · ' + esc(next.getAttribute('data-tab') || '') + '</span></button>';
       foot.innerHTML = html;
       if (html) p.appendChild(foot);
       return b;

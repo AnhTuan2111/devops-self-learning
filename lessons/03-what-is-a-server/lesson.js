@@ -78,14 +78,14 @@
       async box(t) {
         base([]);
         const parts = [['cpu', 'CPU: chạy từng bước của chương trình'], ['ram', 'RAM: giữ dữ liệu chương trình đang dùng'],
-          ['disk', 'ổ đĩa: giữ những thứ phải còn sau khi tắt máy, như tệp jar, log'], ['nic', 'NIC: request của người dùng đi vào qua đây']];
+          ['disk', 'ổ đĩa: giữ những thứ phải còn sau khi tắt máy, như file jar, log'], ['nic', 'NIC: request của người dùng đi vào qua đây']];
         for (const [h, text] of parts) { hw(h); say(text); if (!(await t.wait(1700))) return; }
         hw('cpu', 'ram', 'disk', 'nic'); say('bốn món ấy cũng có trong laptop của bạn');
         await t.wait(1800);
       },
       async jar(t) {
         base([]); hw('disk'); file('jar', true);
-        say('tệp sample-app.jar nằm trên ổ đĩa, 23 MB, không làm gì cả');
+        say('file sample-app.jar nằm trên ổ đĩa, 23 MB, không làm gì cả');
         if (!(await t.wait(1900))) return;
         say('gõ java -jar thì hệ điều hành đọc chương trình java lên RAM và cấp cho nó một vùng RAM riêng');
         hw('disk', 'ram'); job('ram', 'disk'); ram({ java: 12 });
@@ -95,7 +95,7 @@
         say('CPU chạy chương trình java, giờ nó là một process');
         if (!(await t.wait(1900))) return;
         hw('cpu', 'ram', 'disk'); job('disk');
-        say('java đọc tệp jar, nạp các class của bạn, app bắt đầu nhận request'); ram({ java: 30 });
+        say('java đọc file jar, nạp các class của bạn, app bắt đầu nhận request'); ram({ java: 30 });
         await t.wait(2600);
       },
       async port(t) {
@@ -103,7 +103,7 @@
         say('app xin hệ điều hành cho listen ở port 8080');
         if (!(await t.wait(1600))) return;
         job('port'); port(8080, 'on');
-        say('bảng listening port ghi thêm một dòng: port 8080 kèm PID 6088');
+        say('hệ điều hành ghi thêm vào bảng listening port một dòng: port 8080 kèm PID 6088');
         await t.wait(2600);
       },
       async kill(t) {
@@ -112,7 +112,7 @@
         if (!(await t.wait(1500))) return;
         proc('java').classList.add('dead'); ram({ java: 0 }); port(8080, 'off'); paintCpu([], 0, false);
         hw('ram', 'nic', 'disk');
-        say('process chết, hệ điều hành lấy lại RAM và xoá dòng port 8080; tệp jar trên ổ đĩa vẫn còn');
+        say('process chết, hệ điều hành lấy lại RAM và xoá dòng port 8080; file jar trên ổ đĩa vẫn còn');
         await t.wait(2800);
       },
       async core(t) {
@@ -128,7 +128,7 @@
       },
       async kernel(t) {
         base(['java', 'nginx', 'postgres', 'bash']);
-        const asks = [['java xin thêm RAM', 'ram', 'ram'], ['java xin đọc tệp sample-app.jar', 'disk', 'disk'], ['java xin listen ở port 8080', 'port', 'nic']];
+        const asks = [['java xin thêm RAM', 'ram', 'ram'], ['java xin đọc file sample-app.jar', 'disk', 'disk'], ['java xin listen ở port 8080', 'port', 'nic']];
         for (const [text, k, h] of asks) {
           say(`system call: ${text}; kernel kiểm tra rồi làm hộ`); job(k); hw(h);
           if (h === 'disk') file('jar', true); else file('jar', false);
@@ -172,7 +172,7 @@
         base(['nginx', 'postgres', 'java', 'backup']); hw('ram', 'nic'); job('ram');
         say('nửa đêm, script sao lưu giữ RAM mỗi lúc một nhiều');
         for (const pct of [12, 16, 20, 27.5]) { ram({ backup: pct }); if (!(await t.wait(600))) return; }
-        $('.ram-bar').classList.add('full'); say('RAM đầy, kernel không còn chỗ để cấp');
+        $('.ram-bar').classList.add('full'); say('RAM hết, kernel không còn chỗ để cấp');
         if (!(await t.wait(1500))) return;
         proc('java').classList.add('hot'); seg('java').classList.add('marked'); say('OOM killer chấm điểm, java giữ nhiều RAM nhất');
         if (!(await t.wait(1700))) return;

@@ -1,7 +1,8 @@
 // Riêng Bài 04: Hình 1 cho hai cửa sổ gõ cùng lệnh (lặp khi đang trên màn hình), mỗi dải terminal tự gõ lệnh rồi in output khi
 // cuộn tới lần đầu, Hình 2 cho bấm lệnh để xem lệnh xuống tới kernel nào, Hình 3 chạy vòng lặp của shell.
 // Mọi lệnh và output là output thật trong bài. Bật giảm chuyển động thì không gõ, không lặp, mọi khối hiện sẵn.
-// Không có JS thì Hình 1 và các dải terminal hiện đủ chữ, Hình 2 hiện hai chồng layer, Hình 3 hiện sáu bước bằng chữ.
+// Không có JS thì Hình 1 và các dải terminal hiện đủ chữ, Hình 2 hiện sẵn output của uname -r và free -h cùng hai chồng
+// layer, Hình 3 hiện sáu bước bằng chữ.
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -113,7 +114,7 @@
         cmd: 'uname -s',
         win: { out: 'MINGW64_NT-10.0-26300', down: ['shell', 'kernel'] },
         linux: { out: 'Linux', down: ['shell', 'kernel'] },
-        note: 'Bên phải, kernel Linux trả lời là Linux. Bên trái, chữ MINGW64 do Git Bash thêm vào, báo lệnh đang chạy bằng bộ chương trình Windows của Git Bash. Trong phần còn lại của chuỗi, NT là tên kernel Windows, 10.0 là version, 26300 là số build; Windows 11 vẫn mang số 10.0.',
+        note: 'Bên phải, kernel Linux trả lời là Linux. Bên trái, chữ MINGW64 do Git Bash thêm vào, báo lệnh đang chạy bằng bộ chương trình Windows của Git Bash. Trong phần còn lại của chuỗi, NT là tên kernel Windows, 10.0 là version, 26300 là số build, số hiệu Microsoft đặt cho từng bản Windows; Windows 11 vẫn mang số 10.0.',
       },
       'uname-r': {
         cmd: 'uname -r',
@@ -131,7 +132,7 @@
         cmd: 'which ls',
         win: { out: '/usr/bin/ls', down: ['shell', 'kernel'] },
         linux: { out: '/usr/bin/ls', down: ['shell', 'kernel'] },
-        note: 'Cùng một path, nhưng bên trái là tệp chương trình Windows, bên phải là tệp chương trình Linux.',
+        note: 'Cùng một path, nhưng bên trái là file chương trình Windows, bên phải là file chương trình Linux.',
       },
     };
     const btns = [...dual.querySelectorAll('[data-cmd]')];

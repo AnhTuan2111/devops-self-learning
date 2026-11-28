@@ -3,8 +3,8 @@
 # DevOps lang băm
 
 Khoá tự học DevOps bằng tiếng Việt, viết cho người đã làm được app Java, Spring Boot nhưng chưa làm việc với server, mạng,
-container hay Kubernetes. Khoá đi từ đường đi của một request trên Internet tới lúc đưa app lên cụm Kubernetes và theo dõi app
-khi nó đã chạy. Mình viết khoá này trong lúc tự học, học tới đâu viết tới đó, nên phần lớn bài trong mục lục dưới đây mới có
+container hay Kubernetes. Khoá bắt đầu từ đường đi của một request trên Internet, rồi tới lúc đưa app lên cluster Kubernetes và
+theo dõi app khi nó đã chạy. Mình viết khoá này trong lúc tự học, học tới đâu viết tới đó, nên phần lớn bài trong mục lục dưới đây mới có
 tên, chưa có nội dung. Bài đã viết thì tên bài có link sang bản web.
 
 Bản web của khoá nằm ở https://anhtuan2111.github.io/devops-self-learning/.
@@ -44,46 +44,46 @@ Bản web của khoá nằm ở https://anhtuan2111.github.io/devops-self-learni
 | `24` | Registry và image để chạy production | Dockerfile, Compose | server |
 | `25` | Dựng lại cả hệ thống bằng container | Dockerfile, Compose, registry, Nginx | server |
 | | **M4 · Git và CI/CD với GitLab** | | |
-| `26` | Git cho người vận hành | không | máy bạn |
+| `26` | Git cho người làm DevOps | không | máy bạn |
 | `27` | Pipeline đầu tiên | Git, image, registry | GitLab |
 | `28` | Build, test và đóng gói image trong pipeline | pipeline, Dockerfile | GitLab |
 | `29` | Deploy tự động, môi trường, rollback | pipeline, registry, deploy tay | server |
 | `30` | Migration database trong pipeline | pipeline, deploy tự động, database | server |
 | `31` | Secret và an toàn của pipeline | pipeline, image | GitLab |
-| | **M5 · Hạ layer bằng code và cloud** | | |
-| `32` | Hạ layer là code | deploy tay, Git | chỉ đọc |
+| | **M5 · Hạ tầng bằng code và cloud** | | |
+| `32` | Hạ tầng là code | deploy tay, Git | chỉ đọc |
 | `33` | Ansible | SSH, Linux, shell script | máy bạn |
 | `34` | Cloud tối thiểu và IAM | server, IP, load balancer | cloud |
 | `35` | Mạng trên cloud: VPC, subnet, NAT, VPN | IP, mạng riêng, router, firewall | cloud |
 | `36` | Terraform | cloud, VPC | cloud |
 | | **M6 · Kubernetes** | | |
 | `37` | Vì sao cần Kubernetes | container, Compose, load balancer | chỉ đọc |
-| `38` | Cụm đầu tiên và Pod | container, YAML | cụm Kubernetes |
-| `39` | Deployment | Pod | cụm Kubernetes |
-| `40` | Service và DNS trong cụm | Pod, DNS, IP và port | cụm Kubernetes |
-| `41` | Ingress | Service, reverse proxy, HTTPS | cụm Kubernetes |
-| `42` | ConfigMap và Secret | Pod, Deployment, biến môi trường | cụm Kubernetes |
-| `43` | Lưu trữ: PersistentVolume và StatefulSet | Pod, Deployment, volume | cụm Kubernetes |
-| `44` | Tài nguyên và probe | Pod, Deployment, OOM killer | cụm Kubernetes |
-| `45` | Helm | Deployment, Service, Ingress, ConfigMap | cụm Kubernetes |
-| `46` | Namespace, RBAC, NetworkPolicy | Pod, Service | cụm Kubernetes |
-| `47` | Controller, CRD và operator | Deployment, StatefulSet | cụm Kubernetes |
-| `48` | Dựng lại cả hệ thống trên cụm | Helm, Ingress, StatefulSet, probe, Pod, Service, Secret, image | cụm Kubernetes |
+| `38` | Cluster đầu tiên và Pod | container, YAML | cluster Kubernetes |
+| `39` | Deployment | Pod | cluster Kubernetes |
+| `40` | Service và DNS trong cluster | Pod, DNS, IP và port | cluster Kubernetes |
+| `41` | Ingress | Service, reverse proxy, HTTPS | cluster Kubernetes |
+| `42` | ConfigMap và Secret | Pod, Deployment, biến môi trường | cluster Kubernetes |
+| `43` | Lưu trữ: PersistentVolume và StatefulSet | Pod, Deployment, volume | cluster Kubernetes |
+| `44` | Tài nguyên và probe | Pod, Deployment, OOM killer | cluster Kubernetes |
+| `45` | Helm | Deployment, Service, Ingress, ConfigMap | cluster Kubernetes |
+| `46` | Namespace, RBAC, NetworkPolicy | Pod, Service | cluster Kubernetes |
+| `47` | Controller, CRD và operator | Deployment, StatefulSet | cluster Kubernetes |
+| `48` | Dựng lại cả hệ thống trên cluster | Helm, Ingress, StatefulSet, probe, Pod, Service, Secret, image | cluster Kubernetes |
 | | **M7 · Nền tảng** | | |
-| `49` | GitOps với Argo CD | Kubernetes, Helm, Git | cụm Kubernetes |
-| `50` | Rancher: quản lý nhiều cụm | Kubernetes, RBAC, namespace | cụm Kubernetes |
-| `51` | OpenShift | Kubernetes, Ingress, RBAC | cụm Kubernetes |
-| `52` | Secret tập trung | Secret, GitOps | cụm Kubernetes |
-| `53` | Bảo mật cụm: policy và audit | RBAC, Pod, image | cụm Kubernetes |
-| `54` | Service mesh | Service, Ingress, TLS, Pod | cụm Kubernetes |
-| `55` | Nền tảng tự phục vụ | Dockerfile, pipeline, Helm, GitOps | cụm Kubernetes |
+| `49` | GitOps với Argo CD | Kubernetes, Helm, Git | cluster Kubernetes |
+| `50` | Rancher: quản lý nhiều cluster | Kubernetes, RBAC, namespace | cluster Kubernetes |
+| `51` | OpenShift | Kubernetes, Ingress, RBAC | cluster Kubernetes |
+| `52` | Secret tập trung | Secret, GitOps | cluster Kubernetes |
+| `53` | Bảo mật cluster: policy và audit | RBAC, Pod, image | cluster Kubernetes |
+| `54` | Service mesh | Service, Ingress, TLS, Pod | cluster Kubernetes |
+| `55` | Nền tảng tự phục vụ | Dockerfile, pipeline, Helm, GitOps | cluster Kubernetes |
 | | **M8 · Vận hành và giám sát** | | |
-| `56` | Metric: Prometheus và Grafana | process, HTTP, Kubernetes | cụm Kubernetes |
-| `57` | Log tập trung | log, Pod | cụm Kubernetes |
-| `58` | Trace | metric, log, HTTP | cụm Kubernetes |
-| `59` | eBPF | kernel, syscall, trace | chỉ đọc |
-| `60` | Cảnh báo và trực sự cố | metric, log | cụm Kubernetes |
-| `61` | Xử lý sự cố và postmortem | chẩn đoán theo layer, metric, log, cảnh báo | cụm Kubernetes |
+| `56` | Metric: Prometheus và Grafana | process, HTTP, Kubernetes | cluster Kubernetes |
+| `57` | Log tập trung | log, Pod | cluster Kubernetes |
+| `58` | Trace | metric, log, HTTP | cluster Kubernetes |
+| `59` | eBPF | kernel, system call, trace | chỉ đọc |
+| `60` | Cảnh báo và trực sự cố | metric, log | cluster Kubernetes |
+| `61` | Xử lý sự cố và postmortem | chẩn đoán theo layer, metric, log, cảnh báo | cluster Kubernetes |
 | `62` | Database khi chạy production | database, volume | server |
-| `63` | Backup và khôi phục | database, PersistentVolume, Kubernetes | cụm Kubernetes |
-| `64` | Tổng kết: dựng lại từ repo trống | container, Kubernetes, pipeline, GitOps, metric, Terraform | cụm Kubernetes |
+| `63` | Backup và khôi phục | database, PersistentVolume, Kubernetes | cluster Kubernetes |
+| `64` | Tổng kết: dựng lại từ repo trống | container, Kubernetes, pipeline, GitOps, metric, Terraform | cluster Kubernetes |
